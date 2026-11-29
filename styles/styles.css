@@ -1,0 +1,56 @@
+/* This file contains global styles for the slide layout. */
+
+/* Slide layout styles. */
+.slidev-layout {
+    /* Define the gaps. */
+    --gap-slide-columns: 1.5rem;
+    --gap-slide-rows: 1rem;
+    --padding-x-slide-content: 3rem;
+
+    /* Fix the header height. */
+    --height-slide-header: 2.75rem;
+
+     /* Full-bleed slides, with children owning the padding. */
+     padding-inline: 0;
+}
+
+/* Disable default paragraph margins. */
+.slidev-layout p {
+    margin: 0;
+    line-height: inherit;
+}
+
+/* Allow spacing between consecutive paragraphs. */
+.slidev-layout p + p {
+    margin-top: 0.75em;
+}
+
+
+/* Debugging outlines classes. */
+.oy > * {
+  outline: 0.5px dashed var(--color-darkyellow);
+}
+
+.oo > * {
+  outline: 0.5px dashed var(--color-darkorange);
+}
+
+.br {
+    border: 1px solid red;
+}
+
+.bb {
+    border: 1px solid blue;
+}
+
+.bg {
+    border: 1px solid green;
+}
+
+.bp {
+    border: 1px solid purple;
+}
+
+.by {
+    border: 1px solid yellow;
+}
