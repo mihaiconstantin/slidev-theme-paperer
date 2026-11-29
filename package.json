@@ -11,10 +11,10 @@
         "node": ">=22.12.0"
     },
     "scripts": {
-        "build": "slidev build lecture-1.md",
-        "dev": "slidev lecture-1.md",
-        "export": "slidev export lecture-1.md",
-        "screenshot": "slidev export lecture-1.md --format png"
+        "build": "slidev build slides.md",
+        "dev": "slidev slides.md",
+        "export": "slidev export slides.md",
+        "screenshot": "slidev export slides.md --format png"
     },
     "dependencies": {
         "@slidev/types": "^53.2.0"
