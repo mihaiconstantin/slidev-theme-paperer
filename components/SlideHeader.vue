@@ -47,7 +47,8 @@ const slideSubtitle = computed(() => {
 <style scoped>
 /* Header layout. */
 .header {
-    @apply bg-darkdarkblue dark:bg-surface text-white dark:text-ink rounded-r-full pr-[2.5rem];
+    @apply bg-darkdarkblue dark:bg-surface text-white dark:text-ink rounded-r-full pr-[2.5rem] shadow-1;
+
 
     display: grid;
     grid-template-columns: var(--padding-x-slide-content) minmax(0, 1fr);
