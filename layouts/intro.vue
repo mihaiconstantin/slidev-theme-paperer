@@ -36,20 +36,20 @@
 
 
 <template>
-    <div class="br slidev-layout intro h-full flex flex-col pb-5" :style="style">
+    <div class="slidev-layout intro h-full flex flex-col pb-5" :style="style">
         <!-- Header. -->
-        <header class="br my-auto text-center">
+        <header class="my-auto text-center">
             <slot />
         </header>
 
         <!-- Details. -->
-        <section class="br text-right space-y-1 mb-10">
+        <section class="text-right space-y-1 mb-10">
             <slot name="author" />
             <slot name="contact" />
         </section>
 
         <!-- Footer -->
-        <footer class="br self-center">
+        <footer class="self-center">
             <!-- <img :src="logo" alt="Tilburg University" class="w-33 dark:invert dark:hue-rotate-180" /> -->
             <img
                 :src="props.logo"
