@@ -55,7 +55,7 @@
                 :src="props.logo"
                 :alt="props.logoAlt"
                 draggable="false"
-                class="w-33 dark:brightness-0 dark:invert dark:opacity-75 select-none"
+                class="w-33 select-none dark:brightness-0 dark:invert dark:opacity-75 dark:hue-rotate-0 transition duration-500 ease-out hover:scale-105 hover:dark:hue-rotate-180 hover:dark:brightness-80 active:scale-95"
             />
         </footer>
     </div>
