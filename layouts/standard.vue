@@ -1,0 +1,60 @@
+<script setup lang="ts">
+// Imports.
+import { type PropType } from "vue";
+import SlideHeader from "../components/SlideHeader.vue";
+import SlideMain from "../components/SlideMain.vue";
+import SlideFooter from "../components/SlideFooter.vue";
+
+// Define props.
+const props = defineProps({
+    // Header title.
+    slideTitle: { type: String },
+
+    // Header subtitle.
+    slideSubtitle: { type: [String, null] as unknown as PropType<string | null> },
+
+    // Footer email.
+    email: { type: String },
+
+    // Main layout.
+    columns: { type: [String, Array] as PropType<string | (number | string)[]> }
+});
+</script>
+
+
+<template>
+    <div class="slidev-layout content">
+        <!-- Header. -->
+        <SlideHeader :slide-title="props.slideTitle" :slide-subtitle="props.slideSubtitle" />
+
+        <!-- Main content. -->
+        <SlideMain :columns="props.columns">
+            <template v-for="(_, name) in $slots" #[name]>
+                <slot :name="name" />
+            </template>
+        </SlideMain>
+
+        <!-- Footer. -->
+        <SlideFooter />
+    </div>
+</template>
+
+
+<style scoped>
+/* Content layout. */
+.content {
+    @apply font-300;
+
+    /* Handle the padding. */
+    padding-inline: 0;
+    padding-top: 0.8rem;
+    padding-bottom: 0.25rem;
+
+    /* Define the grid. */
+    display: grid;
+    /* grid-template-rows: 2.75rem minmax(0, 1fr) auto; */
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    row-gap: var(--gap-slide-rows);
+    height: 100%;
+}
+</style>
