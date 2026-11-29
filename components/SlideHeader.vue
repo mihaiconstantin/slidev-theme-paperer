@@ -2,7 +2,6 @@
 // Imports.
 import { computed, type PropType } from "vue";
 
-
 // Define props.
 const props = defineProps({
     // Slide title.
@@ -16,7 +15,6 @@ const props = defineProps({
         default: "Slide Subtitle"
     }
 });
-
 
 // Determine if a subtitle needs to be shown.
 const slideSubtitle = computed(() => {
