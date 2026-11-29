@@ -1,0 +1,11 @@
+node_modules
+node_modules.nosync
+.DS_Store
+dist
+*.local
+.vite-inspect
+.remote-assets
+.idea/
+components.d.ts
+AGENTS.md
+temp-*
