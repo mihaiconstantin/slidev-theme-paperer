@@ -1,34 +1,40 @@
 {
-  "name": "slidev-theme-paperer",
-  "version": "0.0.0",
-  "type": "module",
-  "keywords": [
-    "slidev-theme",
-    "slidev"
-  ],
-  "engines": {
-    "node": ">=22.12.0"
-  },
-  "scripts": {
-    "build": "slidev build lecture-1.md",
-    "dev": "slidev lecture-1.md --open",
-    "export": "slidev export lecture-1.md",
-    "screenshot": "slidev export lecture-1.md --format png"
-  },
-  "dependencies": {
-    "@slidev/types": "^53.2.0"
-  },
-  "devDependencies": {
-    "@slidev/cli": "^53.2.0"
-  },
-  "//": "Learn more: https://sli.dev/guide/write-theme.html",
-  "slidev": {
-    "colorSchema": "both",
-    "defaults": {
-      "fonts": {
-        "sans": "Nunito Sans",
-        "mono": "Fira Code"
-      }
+    "name": "slidev-theme-paperer",
+    "version": "0.1.0",
+    "type": "module",
+    "keywords": [
+        "slidev-theme",
+        "slidev",
+        "paperer"
+    ],
+    "engines": {
+        "node": ">=22.12.0"
+    },
+    "scripts": {
+        "build": "slidev build lecture-1.md",
+        "dev": "slidev lecture-1.md",
+        "export": "slidev export lecture-1.md",
+        "screenshot": "slidev export lecture-1.md --format png"
+    },
+    "dependencies": {
+        "@slidev/types": "^53.2.0"
+    },
+    "devDependencies": {
+        "@slidev/cli": "53.2.1",
+        "@slidev/client": "53.2.1",
+        "vite": "^8.4.0",
+        "vue": "^3.5.46"
+    },
+    "//": "Learn more: https://sli.dev/guide/write-theme.html",
+    "slidev": {
+        "colorSchema": "both",
+        "defaults": {
+            "fonts": {
+                "sans": "Roboto",
+                "mono": "Fira Code",
+                "weights": "100,200,300,400,500,600,700,800,900",
+                "italic": true
+            }
+        }
     }
-  }
 }
