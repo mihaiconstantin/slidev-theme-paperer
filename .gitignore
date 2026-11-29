@@ -10,3 +10,5 @@ components.d.ts
 AGENTS.md
 temp-*
 .vscode/
+pnpm-*
+public/
