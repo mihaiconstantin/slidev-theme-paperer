@@ -16,8 +16,11 @@ const props = defineProps({
     // Footer email.
     email: { type: String },
 
-    // Main layout.
-    columns: { type: [String, Array] as PropType<string | (number | string)[]> }
+    // Main layout props.
+    columns: { type: [String, Array] as PropType<string | (number | string)[]> },
+    areas: { type: Array as PropType<string[]> },
+    cardWidth: { type: String },
+    cardAlign: { type: String as PropType<"left" | "center" | "right"> }
 });
 </script>
 
@@ -28,7 +31,12 @@ const props = defineProps({
         <SlideHeader :slide-title="props.slideTitle" :slide-subtitle="props.slideSubtitle" />
 
         <!-- Main content. -->
-        <SlideMain :columns="props.columns">
+        <SlideMain
+            :columns="props.columns"
+            :areas="props.areas"
+            :card-width="props.cardWidth"
+            :card-align="props.cardAlign"
+        >
             <template v-for="(_, name) in $slots" #[name]>
                 <slot :name="name" />
             </template>
