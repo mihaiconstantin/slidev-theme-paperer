@@ -1,0 +1,174 @@
+/*
+ * `paperer` palette
+ */
+
+:root {
+    color-scheme: light;
+
+    /* Fixed colors. */
+    --color-white: #ffffff;
+    --color-black: #1e1e1e;
+    --color-lightyellow: #fdffcf;
+
+    /* `darkdarkblue` #324667 */
+    --color-darkdarkblue-50: #f4f8ff;
+    --color-darkdarkblue-100: #e7effb;
+    --color-darkdarkblue-200: #ceddf5;
+    --color-darkdarkblue-300: #adc4ea;
+    --color-darkdarkblue-400: #7c98c6;
+    --color-darkdarkblue-500: #55719f;
+    --color-darkdarkblue-600: #3f5780;
+    --color-darkdarkblue-700: #324667;
+    --color-darkdarkblue-800: #22314a;
+    --color-darkdarkblue-900: #141f32;
+    --color-darkdarkblue-950: #090f1b;
+
+    /* `darkblue` #384f73 */
+    --color-darkblue-50: #f5fbff;
+    --color-darkblue-100: #ebf5ff;
+    --color-darkblue-200: #d5e6ff;
+    --color-darkblue-300: #c0d6f8;
+    --color-darkblue-400: #8ca3c8;
+    --color-darkblue-500: #5a7399;
+    --color-darkblue-600: #384f73;
+    --color-darkblue-700: #2c405f;
+    --color-darkblue-800: #172741;
+    --color-darkblue-900: #0b182e;
+    --color-darkblue-950: #020918;
+
+    /* `darkgreen` #117d55 */
+    --color-darkgreen-50: #ebfff4;
+    --color-darkgreen-100: #dbfeeb;
+    --color-darkgreen-200: #bef3d7;
+    --color-darkgreen-300: #9fe7c2;
+    --color-darkgreen-400: #64b68e;
+    --color-darkgreen-500: #117d55;
+    --color-darkgreen-600: #00653f;
+    --color-darkgreen-700: #004f2f;
+    --color-darkgreen-800: #00321b;
+    --color-darkgreen-900: #00210f;
+    --color-darkgreen-950: #001003;
+
+    /* `darkred` #8b0e00 */
+    --color-darkred-50: #fff7f4;
+    --color-darkred-100: #ffeee9;
+    --color-darkred-200: #ffd9d0;
+    --color-darkred-300: #ffc1b4;
+    --color-darkred-400: #ed7d6a;
+    --color-darkred-500: #bd4433;
+    --color-darkred-600: #971f0f;
+    --color-darkred-700: #8b0e00;
+    --color-darkred-800: #560000;
+    --color-darkred-900: #3a0000;
+    --color-darkred-950: #230000;
+
+    /* `darkorange` #b35900 */
+    --color-darkorange-50: #fff8f2;
+    --color-darkorange-100: #fff0e5;
+    --color-darkorange-200: #ffdabf;
+    --color-darkorange-300: #ffc499;
+    --color-darkorange-400: #df8a50;
+    --color-darkorange-500: #b35900;
+    --color-darkorange-600: #843c00;
+    --color-darkorange-700: #672d00;
+    --color-darkorange-800: #441800;
+    --color-darkorange-900: #310900;
+    --color-darkorange-950: #1f0000;
+
+    /* `darkyellow` #b38935 */
+    --color-darkyellow-50: #fff9e8;
+    --color-darkyellow-100: #fff2d5;
+    --color-darkyellow-200: #fbe1b2;
+    --color-darkyellow-300: #f3cf90;
+    --color-darkyellow-400: #b38935;
+    --color-darkyellow-500: #936a06;
+    --color-darkyellow-600: #6d4c00;
+    --color-darkyellow-700: #563a00;
+    --color-darkyellow-800: #382300;
+    --color-darkyellow-900: #251500;
+    --color-darkyellow-950: #150500;
+
+    /* `lightblue` #8d9bb3 */
+    --color-lightblue-50: #f6faff;
+    --color-lightblue-100: #eef5ff;
+    --color-lightblue-200: #dce5f5;
+    --color-lightblue-300: #c9d5ea;
+    --color-lightblue-400: #8d9bb3;
+    --color-lightblue-500: #657389;
+    --color-lightblue-600: #475369;
+    --color-lightblue-700: #354053;
+    --color-lightblue-800: #1f2837;
+    --color-lightblue-900: #111825;
+    --color-lightblue-950: #050912;
+
+    /* `rose` #c17290 */
+    --color-rose-50: #fff6fa;
+    --color-rose-100: #ffedf5;
+    --color-rose-200: #ffd5e5;
+    --color-rose-300: #ffbed6;
+    --color-rose-400: #c17290;
+    --color-rose-500: #a25674;
+    --color-rose-600: #7f3755;
+    --color-rose-700: #652741;
+    --color-rose-800: #451129;
+    --color-rose-900: #300519;
+    --color-rose-950: #1a000a;
+
+    /* `gray` #858585 */
+    --color-gray-50: #fafafa;
+    --color-gray-100: #f4f4f4;
+    --color-gray-200: #e4e4e4;
+    --color-gray-300: #d4d4d4;
+    --color-gray-400: #a2a2a2;
+    --color-gray-500: #858585;
+    --color-gray-600: #535353;
+    --color-gray-700: #404040;
+    --color-gray-800: #272727;
+    --color-gray-900: #181818;
+    --color-gray-950: #090909;
+
+    /* Light mode colors. */
+    --color-darkdarkblue: var(--color-darkdarkblue-700);
+    --color-darkblue: var(--color-darkblue-600);
+    --color-darkgreen: var(--color-darkgreen-500);
+    --color-darkred: var(--color-darkred-700);
+    --color-darkorange: var(--color-darkorange-500);
+    --color-darkyellow: var(--color-darkyellow-400);
+    --color-lightblue: var(--color-lightblue-400);
+    --color-rose: var(--color-rose-400);
+    --color-gray: var(--color-gray-500);
+
+    /* Light model slide roles. */
+    --color-canvas: var(--color-white);
+    --color-surface: var(--color-gray-100);
+    --color-ink: var(--color-black);
+    --color-muted: var(--color-gray-500);
+    --color-line: var(--color-gray-200);
+    --color-highlight: var(--color-lightyellow);
+
+    /* Primary theme color. */
+    --slidev-theme-primary: var(--color-darkblue);
+}
+
+html.dark {
+    color-scheme: dark;
+
+    /* Dark mode colors. */
+    --color-darkdarkblue: var(--color-darkdarkblue-400);
+    --color-darkblue: var(--color-darkblue-400);
+    --color-darkgreen: var(--color-darkgreen-400);
+    --color-darkred: var(--color-darkred-400);
+    --color-darkorange: var(--color-darkorange-400);
+    --color-darkyellow: var(--color-darkyellow-300);
+    --color-lightblue: var(--color-lightblue-300);
+    --color-rose: var(--color-rose-300);
+    --color-gray: var(--color-gray-400);
+
+    /* Dark model slide roles. */
+    --color-canvas: var(--color-black);
+    --color-surface: var(--color-gray-800);
+    --color-ink: var(--color-gray-50);
+    --color-muted: var(--color-gray-400);
+    --color-line: var(--color-gray-700);
+    --color-highlight: var(--color-darkyellow-800);
+}
