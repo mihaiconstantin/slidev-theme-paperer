@@ -9,3 +9,4 @@ dist
 components.d.ts
 AGENTS.md
 temp-*
+.vscode/
