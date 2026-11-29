@@ -2,8 +2,6 @@
 // Imports.
 import { computed, type PropType } from "vue";
 import { useSlideContext } from "@slidev/client";
-import logo from "../assets/logo-tilburg-university.svg";
-
 
 // Define props.
 const props = defineProps({
