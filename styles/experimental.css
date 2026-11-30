@@ -2,10 +2,14 @@
     /* Default shadow on code wrappers. */
     .slidev-layout .slidev-code-wrapper {
         @apply shadow-2;
+        border-radius: var(--slidev-code-radius);
     }
 
     /* Flush full-bleed card content. */
     .slidev-layout .card.card-flush {
+        --slidev-code-radius: 0px;
+        --slidev-code-margin: 0px;
+
         display: flex;
         flex-direction: column;
         min-height: 0;
@@ -25,7 +29,6 @@
                 flex: 1;
                 min-height: 0;
                 overflow: auto;
-                border-radius: 0;
             }
         }
 
