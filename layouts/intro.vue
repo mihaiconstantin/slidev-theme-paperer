@@ -50,84 +50,70 @@
 
         <!-- Footer -->
         <footer class="self-center">
-            <!-- <img :src="logo" alt="Tilburg University" class="w-33 dark:invert dark:hue-rotate-180" /> -->
-            <img
-                :src="props.logo"
-                :alt="props.logoAlt"
-                draggable="false"
-                class="logo-pulse w-33 select-none"
-            />
+            <Pulse :duration="5" :scale="1.05">
+                <img
+                    :src="props.logo"
+                    :alt="props.logoAlt"
+                    draggable="false"
+                    class="logo-color-animation w-33 select-none"
+                />
+            </Pulse>
         </footer>
     </div>
 </template>
 
 
 <style scoped>
-.intro {
-    padding-inline: 3.5rem;
-}
-
-.intro :deep(h1) {
-    font-size: 3rem;
-    line-height: 4.25rem;
-    font-weight: 200;
-    margin-bottom: 0;
-}
-
-.intro section :deep(p) {
-    margin: 0;
-    font-weight: 300;
-
-    &:nth-of-type(1) {
-        font-size: medium;
+    .intro {
+        padding-inline: 3.5rem;
     }
 
-    &:nth-of-type(2) {
-        color: var(--color-darkblue);
+    .intro :deep(h1) {
+        font-size: 3rem;
+        line-height: 4.25rem;
         font-weight: 200;
-        font-size: 0.75rem;
-        text-decoration: none;
-    }
-}
-
-/* Continuously pulse the logo. */
-.logo-pulse {
-    animation: logo-pulse 5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-    transform-origin: center;
-}
-
-/* Define the logo pulse animation. */
-@keyframes logo-pulse {
-    0%, 100% {
-        transform: scale(1);
+        margin-bottom: 0;
     }
 
-    50% {
-        transform: scale(1.05);
-    }
-}
+    .intro section :deep(p) {
+        margin: 0;
+        font-weight: 300;
 
-/* Animate the logo colors in dark mode. */
-html.dark .logo-pulse {
-    opacity: 0.75;
-    animation-name: logo-pulse, logo-color-pulse;
-}
+        &:nth-of-type(1) {
+            font-size: medium;
+        }
 
-/* Define the dark-mode color animation. */
-@keyframes logo-color-pulse {
-    0%, 100% {
-        filter: brightness(0) invert(1) hue-rotate(0deg);
+        &:nth-of-type(2) {
+            color: var(--color-darkblue);
+            font-weight: 200;
+            font-size: 0.75rem;
+            text-decoration: none;
+        }
     }
 
-    50% {
-        filter: brightness(0.8) invert(1) hue-rotate(180deg);
+    /* Animate the logo colors in dark mode. */
+    html.dark .logo-color-animation {
+        opacity: 0.75;
+        animation: logo-color-animation 5s cubic-bezier(0.45, 0.05, 0.55, 0.95)
+            infinite;
     }
-}
 
-/* Respect reduced-motion preferences. */
-@media (prefers-reduced-motion: reduce) {
-    .logo-pulse {
-        animation: none;
+    /* Define the dark-mode color animation. */
+    @keyframes logo-color-animation {
+        0%,
+        100% {
+            filter: brightness(0) invert(1) hue-rotate(0deg);
+        }
+
+        50% {
+            filter: brightness(0.8) invert(1) hue-rotate(180deg);
+        }
     }
-}
+
+    /* Respect reduced-motion preferences. */
+    @media (prefers-reduced-motion: reduce) {
+        .logo-color-animation {
+            animation: none;
+        }
+    }
 </style>
