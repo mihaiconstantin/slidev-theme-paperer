@@ -55,7 +55,7 @@
                 :src="props.logo"
                 :alt="props.logoAlt"
                 draggable="false"
-                class="w-33 select-none dark:brightness-0 dark:invert dark:opacity-75 dark:hue-rotate-0 transition duration-500 ease-out hover:scale-105 hover:dark:hue-rotate-180 hover:dark:brightness-80 active:scale-95"
+                class="logo-pulse w-33 select-none"
             />
         </footer>
     </div>
@@ -90,7 +90,44 @@
     }
 }
 
-.intro :deep(a[href^="mailto:"]) {
-    border-bottom: 0;
+/* Continuously pulse the logo. */
+.logo-pulse {
+    animation: logo-pulse 5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    transform-origin: center;
+}
+
+/* Define the logo pulse animation. */
+@keyframes logo-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Animate the logo colors in dark mode. */
+html.dark .logo-pulse {
+    opacity: 0.75;
+    animation-name: logo-pulse, logo-color-pulse;
+}
+
+/* Define the dark-mode color animation. */
+@keyframes logo-color-pulse {
+    0%, 100% {
+        filter: brightness(0) invert(1) hue-rotate(0deg);
+    }
+
+    50% {
+        filter: brightness(0.8) invert(1) hue-rotate(180deg);
+    }
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+    .logo-pulse {
+        animation: none;
+    }
 }
 </style>
