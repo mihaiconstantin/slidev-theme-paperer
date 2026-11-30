@@ -4,6 +4,7 @@
     import SlideHeader from "../components/SlideHeader.vue";
     import SlideMain from "../components/SlideMain.vue";
     import SlideFooter from "../components/SlideFooter.vue";
+    import { type RevealInput } from "../utils/revealParser.js";
 
     // Define props.
     const props = defineProps({
@@ -19,10 +20,9 @@
         email: { type: String },
 
         // Main layout props.
-        columns: {
-            type: [String, Array] as PropType<string | (number | string)[]>
-        },
         areas: { type: Array as PropType<string[]> },
+        reveal: { type: [Array, Object] as PropType<RevealInput> },
+        columns: { type: [String, Array] as PropType<string | (number | string)[]> },
         cardWidth: { type: String },
         cardAlign: { type: String as PropType<"left" | "center" | "right"> }
     });
@@ -39,8 +39,9 @@
 
         <!-- Main content. -->
         <SlideMain
-            :columns="props.columns"
             :areas="props.areas"
+            :reveal="props.reveal"
+            :columns="props.columns"
             :card-width="props.cardWidth"
             :card-align="props.cardAlign"
         >

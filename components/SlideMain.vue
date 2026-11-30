@@ -2,6 +2,7 @@
     // Imports.
     import { computed, useSlots, type PropType } from "vue";
     import { splitTracks } from "../utils/areaParser";
+    import { parseReveal, type RevealInput } from "../utils/revealParser";
 
     // Get active slots.
     const slots = useSlots();
@@ -30,6 +31,12 @@
         cardAlign: {
             type: String as PropType<"left" | "center" | "right">,
             default: "center"
+        },
+
+        // Progressive area reveal order (e.g., ["h1", "c1", "h2", "c2"] or { h1: 1, c1: 2, h2: 6, c2: 7 }).
+        reveal: {
+            type: [Array, Object] as PropType<RevealInput>,
+            default: undefined
         }
     });
 
@@ -197,28 +204,47 @@
         // Return the mapped value or default to center.
         return map[props.cardAlign] ?? "center";
     });
+
+    // Resolve `v-click` values per grid area.
+    const revealMap = computed(() => parseReveal(props.reveal));
 </script>
 
 
 <template>
     <main class="main">
         <!-- Heading 1. -->
-        <div v-if="$slots['heading-1']" class="heading area-h1">
+        <div
+            v-if="$slots['heading-1']"
+            v-click="revealMap.h1"
+            class="heading area-h1"
+        >
             <slot name="heading-1">Heading 1...</slot>
         </div>
 
         <!-- Heading 2. -->
-        <div v-if="$slots['heading-2']" class="heading area-h2">
+        <div
+            v-if="$slots['heading-2']"
+            v-click="revealMap.h2"
+            class="heading area-h2"
+        >
             <slot name="heading-2">Heading 2...</slot>
         </div>
 
         <!-- First card. -->
-        <article v-if="$slots['card-1']" class="card area-c1">
+        <article
+            v-if="$slots['card-1']"
+            v-click="revealMap.c1"
+            class="card area-c1"
+        >
             <slot name="card-1">Content...</slot>
         </article>
 
         <!-- Second card. -->
-        <article v-if="$slots['card-2']" class="card area-c2">
+        <article
+            v-if="$slots['card-2']"
+            v-click="revealMap.c2"
+            class="card area-c2"
+        >
             <slot name="card-2">Content...</slot>
         </article>
     </main>
