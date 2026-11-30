@@ -2,7 +2,8 @@
     // Imports.
     import { computed, useSlots, type PropType } from "vue";
     import { splitTracks } from "../utils/areaParser";
-    import { parseReveal, type RevealInput } from "../utils/revealParser";
+    import { parseReveal } from "../utils/revealParser";
+    import { type AreaClasses, type ClassValue, type RevealInput } from "../types/layout";
 
     // Get active slots.
     const slots = useSlots();
@@ -37,7 +38,25 @@
         reveal: {
             type: [Array, Object] as PropType<RevealInput>,
             default: undefined
-        }
+        },
+
+        // Optional classes applied to all headings (i.e., overriding styles).
+        headingClass: {
+            type: [String, Array, Object] as PropType<ClassValue>,
+            default: undefined
+        },
+
+        // Optional classes applied to all cards (i.e., overriding styles).
+        cardClass: {
+            type: [String, Array, Object] as PropType<ClassValue>,
+            default: undefined
+        },
+
+        // Optional per-area classes (e.g., { h1: "bg-darkgreen", c1: "rounded-lg" }).
+        areaClasses: {
+            type: Object as PropType<AreaClasses>,
+            default: undefined
+         }
     });
 
     // Resolve `grid-template-areas` rows from explicit `areas` prop or active slots.
@@ -217,6 +236,7 @@
             v-if="$slots['heading-1']"
             v-click="revealMap.h1"
             class="heading area-h1"
+            :class="[props.headingClass, props.areaClasses?.h1]"
         >
             <slot name="heading-1">Heading 1...</slot>
         </div>
@@ -226,6 +246,7 @@
             v-if="$slots['heading-2']"
             v-click="revealMap.h2"
             class="heading area-h2"
+            :class="[props.headingClass, props.areaClasses?.h2]"
         >
             <slot name="heading-2">Heading 2...</slot>
         </div>
@@ -235,6 +256,7 @@
             v-if="$slots['card-1']"
             v-click="revealMap.c1"
             class="card area-c1"
+            :class="[props.cardClass, props.areaClasses?.c1]"
         >
             <slot name="card-1">Content...</slot>
         </article>
@@ -244,6 +266,7 @@
             v-if="$slots['card-2']"
             v-click="revealMap.c2"
             class="card area-c2"
+            :class="[props.cardClass, props.areaClasses?.c2]"
         >
             <slot name="card-2">Content...</slot>
         </article>
@@ -252,17 +275,13 @@
 
 
 <style scoped>
-    /* Main content layout. */
-    .main {
-        display: grid;
-        grid-template-areas: v-bind(gridAreas);
-        grid-template-rows: v-bind(gridRows);
-        grid-template-columns: v-bind(gridColumns);
-        row-gap: var(--gap-slide-rows);
-        column-gap: var(--gap-slide-columns);
-        padding-inline: var(--padding-x-slide-content);
-        height: 100%;
-        min-height: 0;
+    /* Default spacing and area styling (i.e., layered to allow overriding). */
+    @layer components {
+        .main {
+            row-gap: var(--gap-slide-rows);
+            column-gap: var(--gap-slide-columns);
+            padding-inline: var(--padding-x-slide-content);
+        }
 
         .heading {
             @apply shadow-3 pl-3 dark:bg-surface;
@@ -277,6 +296,16 @@
             width: v-bind(cardWidthStyle);
             justify-self: v-bind(cardJustifySelf);
         }
+    }
+
+    /* Main content layout. */
+    .main {
+        display: grid;
+        grid-template-areas: v-bind(gridAreas);
+        grid-template-rows: v-bind(gridRows);
+        grid-template-columns: v-bind(gridColumns);
+        height: 100%;
+        min-height: 0;
 
         .area-h1 {
             grid-area: h1;
