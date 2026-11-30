@@ -50,7 +50,7 @@
         </SlideMain>
 
         <!-- Footer. -->
-        <SlideFooter />
+        <SlideFooter :email="email" />
     </div>
 </template>
 
