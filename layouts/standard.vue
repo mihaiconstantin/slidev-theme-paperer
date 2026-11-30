@@ -54,13 +54,11 @@ const props = defineProps({
     @apply font-300;
 
     /* Handle the padding. */
-    padding-inline: 0;
     padding-top: 0.8rem;
     padding-bottom: 0.25rem;
 
     /* Define the grid. */
     display: grid;
-    /* grid-template-rows: 2.75rem minmax(0, 1fr) auto; */
     grid-template-rows: auto minmax(0, 1fr) auto;
     row-gap: var(--gap-slide-rows);
     height: 100%;
