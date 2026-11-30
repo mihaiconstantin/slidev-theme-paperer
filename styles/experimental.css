@@ -51,3 +51,30 @@
         object-fit: contain;
     }
 }
+
+
+/* Attempting to find sensible defaults. */
+.slidev-layout {
+    /* Slightly step down font size on each nested list level. */
+    :is(ul, ol) :is(ul, ol) {
+        font-size: max(0.75rem, 0.9em);
+        line-height: 1.5;
+    }
+
+    /* Specify list styles. */
+    ul {
+        list-style-type: disc;
+    }
+
+    ul ul {
+        list-style-type: disc;
+    }
+
+    ul ul ul {
+        list-style-type: circle;
+    }
+
+    ul ul ul ul {
+        list-style-type: square;
+    }
+}
