@@ -4,7 +4,7 @@
     import SlideHeader from "../components/SlideHeader.vue";
     import SlideMain from "../components/SlideMain.vue";
     import SlideFooter from "../components/SlideFooter.vue";
-    import { type AreaClasses, type ClassValue, type RevealInput } from "../types/layout";
+    import { type AreaClasses, type ClassValue, type RevealInput } from "../types/layout.js";
 
     // Define props.
     const props = defineProps({
