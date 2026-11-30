@@ -88,7 +88,11 @@
         </div>
 
         <!-- Slide number. -->
-        <div class="slide-number"><SlideCurrentNo /> / <SlidesTotal /></div>
+        <div class="slide-number">
+            <SlideCurrentNo class="current-slide-number" />
+            <span class="slide-number-separator">&nbsp;/&nbsp;</span>
+            <SlidesTotal />
+        </div>
     </footer>
 </template>
 
@@ -105,6 +109,21 @@
 
         & a[href^="mailto:"] {
             border-bottom: 0;
+        }
+
+        & .slide-number {
+            font-weight: 200;
+            display: inline-flex;
+            align-items: center;
+
+            & .current-slide-number {
+                font-weight: 400;
+            }
+
+            & .slide-number-separator {
+                opacity: 0.9;
+                font-size: 0.4rem;
+            }
         }
     }
 </style>
