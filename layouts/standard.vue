@@ -4,7 +4,7 @@
     import SlideHeader from "../components/SlideHeader.vue";
     import SlideMain from "../components/SlideMain.vue";
     import SlideFooter from "../components/SlideFooter.vue";
-    import { type RevealInput } from "../utils/revealParser.js";
+    import { type AreaClasses, type ClassValue, type RevealInput } from "../types/layout";
 
     // Define props.
     const props = defineProps({
@@ -24,7 +24,10 @@
         reveal: { type: [Array, Object] as PropType<RevealInput> },
         columns: { type: [String, Array] as PropType<string | (number | string)[]> },
         cardWidth: { type: String },
-        cardAlign: { type: String as PropType<"left" | "center" | "right"> }
+        cardAlign: { type: String as PropType<"left" | "center" | "right"> },
+        headingClass: { type: [String, Array, Object] as PropType<ClassValue> },
+        cardClass: { type: [String, Array, Object] as PropType<ClassValue> },
+        areaClasses: { type: Object as PropType<AreaClasses> }
     });
 </script>
 
@@ -44,6 +47,9 @@
             :columns="props.columns"
             :card-width="props.cardWidth"
             :card-align="props.cardAlign"
+            :heading-class="props.headingClass"
+            :card-class="props.cardClass"
+            :area-classes="props.areaClasses"
         >
             <template
                 v-for="name in Object.keys($slots).filter((key) => key !== 'overlay')"
