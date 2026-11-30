@@ -10,8 +10,16 @@
     /* Fix the header height. */
     --height-slide-header: 2.75rem;
 
-     /* Full-bleed slides, with children owning the padding. */
-     padding-inline: 0;
+    /* Full-bleed slides, with children owning the padding. */
+    padding-inline: 0;
+
+    /* Remove margin `y` from code wrappers. */
+    --slidev-code-margin: 0;
+
+    /* Apply shadow to code wrappers. */
+    & .slidev-code-wrapper {
+        @apply shadow-2;
+    }
 }
 
 /* Disable default paragraph margins. */
