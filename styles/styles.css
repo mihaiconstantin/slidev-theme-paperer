@@ -18,11 +18,6 @@
 
     /* Anchor out-of-flow slide overlays to the slide canvas. */
     position: relative;
-
-    /* Apply shadow to code wrappers. */
-    & .slidev-code-wrapper {
-        @apply shadow-2;
-    }
 }
 
 /* Disable default paragraph margins. */

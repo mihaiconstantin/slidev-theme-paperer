@@ -307,6 +307,10 @@
         height: 100%;
         min-height: 0;
 
+        .card {
+            min-height: 0;
+        }
+
         .area-h1 {
             grid-area: h1;
         }

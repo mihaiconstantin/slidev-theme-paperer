@@ -1,80 +1,83 @@
-/* Flush full-bleed card content. */
-.slidev-layout .card-flush {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    padding: 0;
-    overflow: hidden;
+@layer components {
+    /* Default shadow on code wrappers. */
+    .slidev-layout .slidev-code-wrapper {
+        @apply shadow-2;
+    }
 
-    /* Code blocks. */
-    & > .slidev-code-wrapper {
-        flex: 1;
-        min-height: 0;
+    /* Flush full-bleed card content. */
+    .slidev-layout .card.card-flush {
         display: flex;
         flex-direction: column;
-        box-shadow: none;
-        border-radius: 0;
+        min-height: 0;
+        padding: 0;
+        overflow: hidden;
 
-        & > pre {
+        /* Code blocks. */
+        & > .slidev-code-wrapper {
             flex: 1;
             min-height: 0;
-            overflow: auto;
+            display: flex;
+            flex-direction: column;
+            box-shadow: none;
             border-radius: 0;
+
+            & > pre {
+                flex: 1;
+                min-height: 0;
+                overflow: auto;
+                border-radius: 0;
+            }
+        }
+
+        /* Markdown-wrapped images. */
+        & > p:has(> img:only-child) {
+            flex: 1;
+            min-height: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Direct or Markdown-wrapped media. */
+        & > img,
+        & > video,
+        & > p:has(> img:only-child) > img {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Modifier for uncropped figures. */
+        &.card-contain > img,
+        &.card-contain > video,
+        &.card-contain > p:has(> img:only-child) > img {
+            object-fit: contain;
         }
     }
 
-    /* Markdown-wrapped images. */
-    & > p:has(> img:only-child) {
-        flex: 1;
-        min-height: 0;
-        margin: 0;
+    /* Media card (i.e., fits and centers single images inside `.card`). */
+    .slidev-layout .card-media {
         display: flex;
-        flex-direction: column;
-    }
+        align-items: center;
+        justify-content: center;
 
-    /* Direct or Markdown-wrapped media. */
-    & > img,
-    & > video,
-    & > p:has(> img:only-child) > img {
-        flex: 1;
-        min-height: 0;
-        width: 100%;
-        height: 100%;
-        display: block;
-        object-fit: cover;
-    }
+        & > p:only-child:has(> img:only-child) {
+            display: contents;
+        }
 
-    /* Modifier for uncropped figures. */
-    &.card-contain > img,
-    &.card-contain > video,
-    &.card-contain > p:has(> img:only-child) > img {
-        object-fit: contain;
-    }
-}
-
-
-/* Attempting to find sensible defaults. */
-.slidev-layout {
-    /* Slightly step down font size on each nested list level. */
-    :is(ul, ol) :is(ul, ol) {
-        font-size: max(0.75rem, 0.9em);
-        line-height: 1.5;
-    }
-
-    /* Specify list styles. */
-    ul {
-        list-style-type: disc;
-    }
-
-    ul ul {
-        list-style-type: disc;
-    }
-
-    ul ul ul {
-        list-style-type: circle;
-    }
-
-    ul ul ul ul {
-        list-style-type: square;
+        & > img:only-child,
+        & > p:only-child:has(> img:only-child) > img {
+            display: block;
+            min-width: 0;
+            min-height: 0;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
     }
 }

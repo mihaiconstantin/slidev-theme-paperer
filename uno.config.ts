@@ -22,6 +22,7 @@ export default {
     shortcuts: {
         "bg-main": "bg-canvas",
         "text-main": "text-ink",
+        "card-plain": "shadow-none bg-transparent p-0"
     },
 
     // Define the theme configuration.
