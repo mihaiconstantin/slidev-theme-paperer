@@ -1,12 +1,13 @@
 <script setup lang="ts">
     // Imports.
     import { computed, type PropType } from "vue";
+    import { type ClassValue } from "../types/layout";
 
     // Define props.
     const props = defineProps({
         // Backdrop effect applied to underlying slide content.
         effect: {
-            type: String as PropType<"blur-dim" | "blur" | "dim" | "none">,
+            type: [String, Array, Object] as PropType<ClassValue>,
             default: "blur-dim"
         },
 
