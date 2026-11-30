@@ -16,6 +16,9 @@
     /* Remove margin `y` from code wrappers. */
     --slidev-code-margin: 0;
 
+    /* Anchor out-of-flow slide overlays to the slide canvas. */
+    position: relative;
+
     /* Apply shadow to code wrappers. */
     & .slidev-code-wrapper {
         @apply shadow-2;
@@ -32,6 +35,29 @@
 .slidev-layout p + p {
     margin-top: 0.75em;
 }
+
+/* Out-of-flow overlay container. */
+.slidev-layout > .slide-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Backdrop effects when a popover inside the overlay is visible. */
+.slidev-layout:has(> .slide-overlay .slide-popover[data-effect="blur"]:not(.slidev-vclick-hidden)) > :not(.slide-overlay) {
+    filter: blur(4px);
+}
+
+.slidev-layout:has(> .slide-overlay .slide-popover[data-effect="dim"]:not(.slidev-vclick-hidden)) > :not(.slide-overlay) {
+    opacity: 0.35;
+}
+
+.slidev-layout:has(> .slide-overlay .slide-popover[data-effect="blur-dim"]:not(.slidev-vclick-hidden)) > :not(.slide-overlay) {
+    filter: blur(4px);
+    opacity: 0.35;
+}
+
 
 /* Debugging outlines classes. */
 .oy > * {
