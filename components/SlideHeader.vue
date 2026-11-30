@@ -27,6 +27,18 @@
         // Otherwise, return the subtitle as-is.
         return props.slideSubtitle;
     });
+
+    // Determine the font size of a title based on the subtitle presence.
+    const titleFontSize = computed(() => {
+        // If there is no subtitle,.
+        if (!slideSubtitle.value) {
+            // Use a larger font size.
+            return "1.25rem";
+        }
+
+        // Otherwise, use a smaller font size.
+        return "1.1rem";
+    });
 </script>
 
 
@@ -71,6 +83,7 @@
         .title {
             padding-left: var(--gap-slide-rows);
             align-self: end;
+            font-size: v-bind(titleFontSize);
         }
 
         .subtitle {
