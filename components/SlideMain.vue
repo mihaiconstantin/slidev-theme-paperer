@@ -1,7 +1,7 @@
 <script setup lang="ts">
     // Imports.
     import { computed, useSlots, type PropType } from "vue";
-    import { splitTracks } from "../utils/parsers";
+    import { splitTracks } from "../utils/areaParser";
 
     // Get active slots.
     const slots = useSlots();
