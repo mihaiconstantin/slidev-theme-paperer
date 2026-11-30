@@ -1,65 +1,65 @@
 <script setup lang="ts">
-// Imports.
-import { computed, type PropType } from "vue";
-import { useSlideContext } from "@slidev/client";
+    // Imports.
+    import { computed, type PropType } from "vue";
+    import { useSlideContext } from "@slidev/client";
 
-// Define props.
-const props = defineProps({
-    // Email.
-    email: {
-        type: String,
-        default: undefined
-    },
+    // Define props.
+    const props = defineProps({
+        // Email.
+        email: {
+            type: String,
+            default: undefined
+        },
 
-    // Logo.
-    logo: {
-        type: String,
-        default: undefined
-    },
+        // Logo.
+        logo: {
+            type: String,
+            default: undefined
+        },
 
-    // Logo alt text.
-    logoAlt: {
-        type: String,
-        default: undefined
-    }
-});
+        // Logo alt text.
+        logoAlt: {
+            type: String,
+            default: undefined
+        }
+    });
 
-// Get the current date.
-const currentDate = new Date().toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric"
-});
+    // Get the current date.
+    const currentDate = new Date().toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+    });
 
-// Get the slide context.
-const { $slidev } = useSlideContext();
+    // Get the slide context.
+    const { $slidev } = useSlideContext();
 
-// Resolve the footer logo.
-const resolvedLogo = computed(() => {
-    // Get the logo from the theme config.
-    const logo = $slidev.themeConfigs["footer-logo"];
+    // Resolve the footer logo.
+    const resolvedLogo = computed(() => {
+        // Get the logo from the theme config.
+        const logo = $slidev.themeConfigs["footer-logo"];
 
-    // If the logo is not defined in the config.
-    if (typeof logo !== "string" || !logo.trim()) {
-        // Throw an error.
-        throw new Error('Missing required themeConfig: "footer-logo".');
-    }
+        // If the logo is not defined in the config.
+        if (typeof logo !== "string" || !logo.trim()) {
+            // Throw an error.
+            throw new Error('Missing required themeConfig: "footer-logo".');
+        }
 
-    // Otherwise, return it.
-    return logo;
-});
+        // Otherwise, return it.
+        return logo;
+    });
 
-// Resolve the footer logo alt text.
-const resolvedLogoAlt = computed(() => {
-    // Get or set the logo alt.
-    return String($slidev.themeConfigs["footer-logo-alt"] ?? "");
-});
+    // Resolve the footer logo alt text.
+    const resolvedLogoAlt = computed(() => {
+        // Get or set the logo alt.
+        return String($slidev.themeConfigs["footer-logo-alt"] ?? "");
+    });
 
-// Resolve the email address.
-const resolvedEmail = computed(() => {
-    // Get or set the email.
-    return String($slidev.themeConfigs["footer-email"] ?? "");
-});
+    // Resolve the email address.
+    const resolvedEmail = computed(() => {
+        // Get or set the email.
+        return String($slidev.themeConfigs["footer-email"] ?? "");
+    });
 </script>
 
 
@@ -82,29 +82,29 @@ const resolvedEmail = computed(() => {
 
         <!-- Contact. -->
         <div class="ml-auto mr-5 contact">
-            <a :href="`mailto:${resolvedEmail}`" class="">{{ resolvedEmail }}</a>
+            <a :href="`mailto:${resolvedEmail}`" class="">{{
+                resolvedEmail
+            }}</a>
         </div>
 
         <!-- Slide number. -->
-        <div class="slide-number">
-            <SlideCurrentNo /> / <SlidesTotal />
-        </div>
+        <div class="slide-number"><SlideCurrentNo /> / <SlidesTotal /></div>
     </footer>
 </template>
 
 
 <style scoped>
-/* Footer layout. */
-.footer {
-    padding-inline: var(--padding-x-slide-content);
-    font-size: 0.5rem;
-    color: var(--color-lightblue);
-    font-weight: 400;
-    display: flex;
-    align-items: center;
+    /* Footer layout. */
+    .footer {
+        padding-inline: var(--padding-x-slide-content);
+        font-size: 0.5rem;
+        color: var(--color-lightblue);
+        font-weight: 400;
+        display: flex;
+        align-items: center;
 
-    & a[href^="mailto:"] {
-        border-bottom: 0;
+        & a[href^="mailto:"] {
+            border-bottom: 0;
+        }
     }
-}
 </style>

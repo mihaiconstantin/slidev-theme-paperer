@@ -1,34 +1,41 @@
 <script setup lang="ts">
-// Imports.
-import { type PropType } from "vue";
-import SlideHeader from "../components/SlideHeader.vue";
-import SlideMain from "../components/SlideMain.vue";
-import SlideFooter from "../components/SlideFooter.vue";
+    // Imports.
+    import { type PropType } from "vue";
+    import SlideHeader from "../components/SlideHeader.vue";
+    import SlideMain from "../components/SlideMain.vue";
+    import SlideFooter from "../components/SlideFooter.vue";
 
-// Define props.
-const props = defineProps({
-    // Header title.
-    slideTitle: { type: String },
+    // Define props.
+    const props = defineProps({
+        // Header title.
+        slideTitle: { type: String },
 
-    // Header subtitle.
-    slideSubtitle: { type: [String, null] as unknown as PropType<string | null> },
+        // Header subtitle.
+        slideSubtitle: {
+            type: [String, null] as unknown as PropType<string | null>
+        },
 
-    // Footer email.
-    email: { type: String },
+        // Footer email.
+        email: { type: String },
 
-    // Main layout props.
-    columns: { type: [String, Array] as PropType<string | (number | string)[]> },
-    areas: { type: Array as PropType<string[]> },
-    cardWidth: { type: String },
-    cardAlign: { type: String as PropType<"left" | "center" | "right"> }
-});
+        // Main layout props.
+        columns: {
+            type: [String, Array] as PropType<string | (number | string)[]>
+        },
+        areas: { type: Array as PropType<string[]> },
+        cardWidth: { type: String },
+        cardAlign: { type: String as PropType<"left" | "center" | "right"> }
+    });
 </script>
 
 
 <template>
     <div class="slidev-layout content">
         <!-- Header. -->
-        <SlideHeader :slide-title="props.slideTitle" :slide-subtitle="props.slideSubtitle" />
+        <SlideHeader
+            :slide-title="props.slideTitle"
+            :slide-subtitle="props.slideSubtitle"
+        />
 
         <!-- Main content. -->
         <SlideMain
@@ -49,18 +56,18 @@ const props = defineProps({
 
 
 <style scoped>
-/* Content layout. */
-.content {
-    @apply font-300;
+    /* Content layout. */
+    .content {
+        @apply font-300;
 
-    /* Handle the padding. */
-    padding-top: 0.8rem;
-    padding-bottom: 0.25rem;
+        /* Handle the padding. */
+        padding-top: 0.8rem;
+        padding-bottom: 0.25rem;
 
-    /* Define the grid. */
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    row-gap: var(--gap-slide-rows);
-    height: 100%;
-}
+        /* Define the grid. */
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        row-gap: var(--gap-slide-rows);
+        height: 100%;
+    }
 </style>
