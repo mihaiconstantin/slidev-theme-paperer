@@ -24,7 +24,7 @@
 
 
 <template>
-    <div class="slidev-layout cover h-full flex flex-col" :style="style">
+    <div class="slidev-layout layout-cover h-full flex flex-col" :style="style">
         <!-- Header. -->
         <header class="br my-auto text-center">
             <slot />
@@ -34,11 +34,11 @@
 
 
 <style scoped>
-.cover {
+.layout-cover {
     padding-inline: 3.5rem;
 }
 
-.cover :deep(h1) {
+.layout-cover :deep(h1) {
     font-size: 3rem;
     line-height: 4.25rem;
     font-weight: 200;

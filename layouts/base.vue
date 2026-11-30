@@ -33,7 +33,7 @@
 
 
 <template>
-    <div class="slidev-layout content">
+    <div class="slidev-layout layout-base">
         <!-- Header. -->
         <SlideHeader
             :slide-title="props.slideTitle"
@@ -72,7 +72,7 @@
 
 <style scoped>
     /* Content layout. */
-    .content {
+    .layout-base {
         @apply font-300;
 
         /* Handle the padding. */

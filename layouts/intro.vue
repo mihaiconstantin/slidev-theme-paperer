@@ -36,7 +36,7 @@
 
 
 <template>
-    <div class="slidev-layout intro h-full flex flex-col pb-5" :style="style">
+    <div class="slidev-layout layout-intro h-full flex flex-col pb-5" :style="style">
         <!-- Header. -->
         <header class="my-auto text-center">
             <slot />
@@ -64,18 +64,18 @@
 
 
 <style scoped>
-    .intro {
+    .layout-intro {
         padding-inline: 3.5rem;
     }
 
-    .intro :deep(h1) {
+    .layout-intro :deep(h1) {
         font-size: 3rem;
         line-height: 4.25rem;
         font-weight: 200;
         margin-bottom: 0;
     }
 
-    .intro section :deep(p) {
+    .layout-intro section :deep(p) {
         margin: 0;
         font-weight: 300;
 
