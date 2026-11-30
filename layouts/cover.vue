@@ -26,7 +26,7 @@
 <template>
     <div class="slidev-layout layout-cover h-full flex flex-col" :style="style">
         <!-- Header. -->
-        <header class="br my-auto text-center">
+        <header class="my-auto text-center">
             <slot />
         </header>
     </div>
