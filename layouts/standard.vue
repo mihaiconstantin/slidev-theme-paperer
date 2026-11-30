@@ -45,13 +45,21 @@
             :card-width="props.cardWidth"
             :card-align="props.cardAlign"
         >
-            <template v-for="(_, name) in $slots" #[name]>
+            <template
+                v-for="name in Object.keys($slots).filter((key) => key !== 'overlay')"
+                #[name]
+            >
                 <slot :name="name" />
             </template>
         </SlideMain>
 
         <!-- Footer. -->
         <SlideFooter :email="email" />
+
+        <!-- Optional out-of-flow overlay. -->
+        <div v-if="$slots.overlay" class="slide-overlay">
+            <slot name="overlay" />
+        </div>
     </div>
 </template>
 
