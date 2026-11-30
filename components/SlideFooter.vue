@@ -1,6 +1,6 @@
 <script setup lang="ts">
     // Imports.
-    import { computed, type PropType } from "vue";
+    import { computed } from "vue";
     import { useSlideContext } from "@slidev/client";
 
     // Define props.
@@ -36,8 +36,8 @@
 
     // Resolve the footer logo.
     const resolvedLogo = computed(() => {
-        // Get the logo from the theme config.
-        const logo = $slidev.themeConfigs["footer-logo"];
+        // Prefer the prop, falling back to the theme config.
+        const logo = props.logo ?? $slidev.themeConfigs["footer-logo"];
 
         // If the logo is not defined in the config.
         if (typeof logo !== "string" || !logo.trim()) {
@@ -51,14 +51,14 @@
 
     // Resolve the footer logo alt text.
     const resolvedLogoAlt = computed(() => {
-        // Get or set the logo alt.
-        return String($slidev.themeConfigs["footer-logo-alt"] ?? "");
+        // Prefer the prop, falling back to the theme config, or default to an empty string.
+        return String(props.logoAlt ?? $slidev.themeConfigs["footer-logo-alt"] ?? "");
     });
 
     // Resolve the email address.
     const resolvedEmail = computed(() => {
-        // Get or set the email.
-        return String($slidev.themeConfigs["footer-email"] ?? "");
+        // Prefer the prop, falling back to the theme config, or default to an empty string.
+        return String(props.email ?? $slidev.themeConfigs["footer-email"] ?? "");
     });
 </script>
 
