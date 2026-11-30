@@ -1,0 +1,67 @@
+<script setup lang="ts">
+    // Imports.
+    import { computed, type PropType } from "vue";
+
+    // Define props.
+    const props = defineProps({
+        // Backdrop effect applied to underlying slide content.
+        effect: {
+            type: String as PropType<"blur-dim" | "blur" | "dim" | "none">,
+            default: "blur-dim"
+        },
+
+        // Optional explicit popover width (e.g., "60%", "36rem").
+        width: {
+            type: String,
+            default: undefined
+        },
+
+        // Optional classes applied to `.popover-card` for clean overrides.
+        cardClass: {
+            type: [String, Array, Object] as PropType<
+                string | string[] | Record<string, boolean>
+            >,
+             default: undefined
+         }
+    });
+
+    // Resolve popover card width.
+    const popoverWidth = computed(() => props.width || "auto");
+</script>
+
+
+<template>
+    <div class="slide-popover" :data-effect="props.effect">
+        <div class="popover-card" :class="props.cardClass">
+            <slot />
+        </div>
+    </div>
+</template>
+
+
+<style scoped>
+    /* Default card styling (i.e., layered to prioritize `cardClass` classes). */
+    @layer components {
+        .popover-card {
+            @apply shadow-4 p-4 bg-canvas dark:bg-surface;
+
+            width: v-bind(popoverWidth);
+            max-width: 100%;
+        }
+    }
+
+    /* Centering wrapper (i.e., inherits `pointer-events` from `.slide-overlay`). */
+    .slide-popover {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding-inline: var(--padding-x-slide-content);
+
+        &:not(.slidev-vclick-hidden) {
+            .popover-card {
+                pointer-events: auto;
+            }
+        }
+    }
+</style>
