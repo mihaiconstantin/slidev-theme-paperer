@@ -1,6 +1,7 @@
 <script setup lang="ts">
     // Imports.
     import { computed, useSlots, type PropType } from "vue";
+    import { splitTracks } from "../utils/parsers";
 
     // Get active slots.
     const slots = useSlots();
@@ -122,20 +123,11 @@
             return "minmax(0, 1fr)";
         }
 
-        // If the `columns` prop is a string that already contains `minmax`.
-        if (
-            typeof props.columns === "string" &&
-            props.columns.includes("minmax(")
-        ) {
-            // Return it.
-            return props.columns;
-        }
-
         // Otherwise, normalize the `columns` prop into an array of strings.
         const tracks = (
             Array.isArray(props.columns)
-                ? props.columns.map(String)
-                : props.columns.trim().split(/\s+/)
+                ? props.columns.map((track) => String(track).trim())
+                : splitTracks(props.columns)
         ).filter(Boolean);
 
         // If there are no tracks.
@@ -147,10 +139,20 @@
         // Process each track.
         const output = tracks
             .map((track) => {
-                const value = /^\d+(\.\d+)?$/.test(track)
-                    ? `${track}fr`
-                    : track;
-                return `minmax(0, ${value})`;
+                // If the track is already a `CSS` function.
+                if (/^(?:minmax|repeat|fit-content)\(/i.test(track)) {
+                    // Return it as-is.
+                    return track;
+                }
+
+                // Otherwise, if the track is a number, append `fr` to it.
+                const value = /^\d+(\.\d+)?$/.test(track) ? `${track}fr` : track;
+
+                // Prepare the track as a `CSS` `minmax()` function.
+                const minmaxTrack = `minmax(0, ${value})`;
+
+                // Return the track.
+                return minmaxTrack;
             })
             .join(" ");
 
