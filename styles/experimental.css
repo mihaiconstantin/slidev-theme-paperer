@@ -1,0 +1,53 @@
+/* Flush full-bleed card content. */
+.slidev-layout .card-flush {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+
+    /* Code blocks. */
+    & > .slidev-code-wrapper {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        box-shadow: none;
+        border-radius: 0;
+
+        & > pre {
+            flex: 1;
+            min-height: 0;
+            overflow: auto;
+            border-radius: 0;
+        }
+    }
+
+    /* Markdown-wrapped images. */
+    & > p:has(> img:only-child) {
+        flex: 1;
+        min-height: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Direct or Markdown-wrapped media. */
+    & > img,
+    & > video,
+    & > p:has(> img:only-child) > img {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+    }
+
+    /* Modifier for uncropped figures. */
+    &.card-contain > img,
+    &.card-contain > video,
+    &.card-contain > p:has(> img:only-child) > img {
+        object-fit: contain;
+    }
+}
