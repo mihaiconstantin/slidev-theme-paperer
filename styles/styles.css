@@ -33,17 +33,6 @@
     margin-top: 0.75em;
 }
 
-.slidev-layout  {
-    /* Remove margin `y` from code wrappers. */
-    --slidev-code-margin: 0;
-
-    /* Apply shadow to code wrappers. */
-    & .slidev-code-wrapper {
-        @apply shadow-2;
-    }
-}
-
-
 /* Debugging outlines classes. */
 .oy > * {
   outline: 0.5px dashed var(--color-darkyellow);
