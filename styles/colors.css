@@ -172,3 +172,43 @@ html.dark {
     --color-line: var(--color-gray-700);
     --color-highlight: var(--color-darkyellow-800);
 }
+
+
+/* Adaptive KaTeX colors. */
+.katex {
+    .math-darkdarkblue {
+        color: var(--color-darkdarkblue);
+    }
+
+    .math-darkblue {
+        color: var(--color-darkblue);
+    }
+
+    .math-darkgreen {
+        color: var(--color-darkgreen);
+    }
+
+    .math-darkred {
+        color: var(--color-darkred);
+    }
+
+    .math-darkorange {
+        color: var(--color-darkorange);
+    }
+
+    .math-darkyellow {
+        color: var(--color-darkyellow);
+    }
+
+    .math-lightblue {
+        color: var(--color-lightblue);
+    }
+
+    .math-rose {
+        color: var(--color-rose);
+    }
+
+    .math-gray {
+        color: var(--color-gray);
+    }
+}
