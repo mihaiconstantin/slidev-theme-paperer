@@ -148,6 +148,9 @@
 
     /* Primary theme color. */
     --slidev-theme-primary: var(--color-darkblue);
+
+    /* Additional colors. */
+    --color-header: var(--color-darkdarkblue);
 }
 
 html.dark {
@@ -164,13 +167,16 @@ html.dark {
     --color-rose: var(--color-rose-300);
     --color-gray: var(--color-gray-400);
 
-    /* Dark model slide roles. */
+    /* Dark mode slide roles. */
     --color-canvas: var(--color-black);
     --color-surface: var(--color-gray-800);
     --color-ink: var(--color-gray-50);
     --color-muted: var(--color-gray-400);
     --color-line: var(--color-gray-700);
     --color-highlight: var(--color-darkyellow-800);
+
+    /* Additional dark mode colors.  */
+    --color-header: color-mix(in srgb, var(--color-darkblue) 20%, var(--color-canvas));
 }
 
 

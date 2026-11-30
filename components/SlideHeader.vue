@@ -59,7 +59,7 @@
 <style scoped>
     /* Header layout. */
     .header {
-        @apply bg-darkdarkblue dark:bg-darkblue/20 text-white dark:text-ink rounded-r-full pr-[2.5rem] shadow-1;
+        @apply bg-header text-white dark:text-ink rounded-r-full pr-[2.5rem] shadow-1;
 
         display: grid;
         grid-template-columns: var(--padding-x-slide-content) minmax(0, 1fr);

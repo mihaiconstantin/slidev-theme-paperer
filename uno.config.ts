@@ -52,6 +52,7 @@ export default {
             muted: color('muted'),
             line: color('line'),
             highlight: color('highlight'),
+            header: "var(--color-header)"
         },
     },
 
