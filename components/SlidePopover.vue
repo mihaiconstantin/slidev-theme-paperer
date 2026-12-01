@@ -55,6 +55,7 @@
     .slide-popover {
         position: absolute;
         inset: 0;
+        z-index: 10;
         display: grid;
         place-items: center;
         padding-inline: var(--padding-x-slide-content);
