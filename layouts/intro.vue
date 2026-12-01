@@ -2,6 +2,7 @@
     // Imports.
     import { handleBackground } from "@slidev/client";
     import { computed } from "vue";
+    import Pulse from "../components/art/Pulse.vue";
 
     // Props.
     const props = defineProps({
