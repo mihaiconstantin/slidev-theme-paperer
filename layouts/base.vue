@@ -71,7 +71,7 @@
 
 
 <style scoped>
-    /* Content layout. */
+    /* Base layout. */
     .layout-base {
         @apply font-300;
 
