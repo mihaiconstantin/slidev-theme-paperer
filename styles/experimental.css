@@ -110,4 +110,12 @@
     ul ul ul ul {
         list-style-type: square;
     }
+
+    /* Remove link annotations in code blocks. */
+    a:has(> code),
+    a:has(> code):hover,
+    a:has(> code):focus {
+        border-bottom: none;
+        text-decoration: none;
+    }
 }
