@@ -284,14 +284,14 @@
         }
 
         .heading {
-            @apply shadow-3 pl-3 dark:bg-surface;
+            @apply shadow-3 pl-3 bg-canvas dark:bg-surface;
 
             display: grid;
             align-items: center;
         }
 
         .card {
-            @apply shadow-3 p-3 dark:bg-surface;
+            @apply shadow-3 p-3 bg-canvas dark:bg-surface;
 
             width: v-bind(cardWidthStyle);
             justify-self: v-bind(cardJustifySelf);
