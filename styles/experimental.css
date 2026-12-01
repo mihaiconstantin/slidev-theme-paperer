@@ -53,6 +53,12 @@
             object-fit: cover;
         }
 
+        /* Prevent dragging of direct or Markdown-wrapped images. */
+        & > img,
+        & > p:has(> img:only-child) > img {
+            -webkit-user-drag: none;
+        }
+
         /* Modifier for uncropped figures. */
         &.card-contain > img,
         &.card-contain > video,
