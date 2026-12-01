@@ -92,6 +92,11 @@
             }
         }
     }
+
+    /* Indent top-level lists to second-level depth inside a card. */
+    .slidev-layout .card-indent-list :is(ul, ol):not(li :is(ul, ol)) {
+        padding-inline-start: 1.3em;
+    }
 }
 
 
