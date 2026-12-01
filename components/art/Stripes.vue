@@ -1,5 +1,6 @@
 <template>
     <svg
+        class="art-stripes"
         viewBox="0 0 80 90"
         preserveAspectRatio="xMinYMid meet"
         fill="none"

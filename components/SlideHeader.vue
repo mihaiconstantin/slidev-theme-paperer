@@ -1,6 +1,7 @@
 <script setup lang="ts">
     // Imports.
     import { computed, type PropType } from "vue";
+    import Stripes from "./art/Stripes.vue";
 
     // Define props.
     const props = defineProps({
@@ -45,7 +46,7 @@
 <template>
     <header class="header" :class="{ 'no-subtitle': !slideSubtitle }">
         <!-- Stripes art. -->
-        <HeaderStripes class="stripes stroke-surface dark:stroke-lightblue" />
+        <Stripes class="stripes stroke-surface dark:stroke-lightblue" />
 
         <!-- Slide title. -->
         <div class="title">{{ props.slideTitle }}</div>
