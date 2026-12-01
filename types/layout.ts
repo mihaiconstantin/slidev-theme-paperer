@@ -1,5 +1,16 @@
 // Valid grid area names for `SlideMain`.
-export type SlideMainArea = "h1" | "h2" | "c1" | "c2";
+export type SlideMainArea =
+    | "h1"
+    | "h2"
+    | "c1"
+    | "c2";
+
+// Valid corner anchors for `SlideSource`.
+export type SlideSourceCorner =
+    | "top-left"
+    | "top-right"
+    | "bottom-left"
+    | "bottom-right";
 
 // Normalized `v-click` binding value per area (`false` disables click animation).
 export type RevealClickValue = false | number | [number, number];

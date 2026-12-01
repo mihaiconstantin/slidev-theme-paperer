@@ -67,20 +67,23 @@
         align-items: center;
         justify-content: center;
 
-        & > p:only-child:has(> img:only-child) {
-            display: contents;
-        }
+        /* Allow at most one direct child, excluding `.slide-source` elements. */
+        &:not(:has(> :nth-child(2 of :where(:not(.slide-source))))) {
+            & > p:has(> img:only-child) {
+                display: contents;
+            }
 
-        & > img:only-child,
-        & > p:only-child:has(> img:only-child) > img {
-            display: block;
-            min-width: 0;
-            min-height: 0;
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            user-select: none;
-            -webkit-user-drag: none;
+            & > img,
+            & > p:has(> img:only-child) > img {
+                display: block;
+                min-width: 0;
+                min-height: 0;
+                max-width: 100%;
+                max-height: 100%;
+                object-fit: contain;
+                user-select: none;
+                -webkit-user-drag: none;
+            }
         }
     }
 }

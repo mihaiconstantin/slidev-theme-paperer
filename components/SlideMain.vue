@@ -288,6 +288,7 @@
 
             display: grid;
             align-items: center;
+            position: relative;
         }
 
         .card {
@@ -295,6 +296,7 @@
 
             width: v-bind(cardWidthStyle);
             justify-self: v-bind(cardJustifySelf);
+            position: relative;
         }
     }
 
