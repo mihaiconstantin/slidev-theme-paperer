@@ -18,6 +18,9 @@
 
     /* Anchor out-of-flow slide overlays to the slide canvas. */
     position: relative;
+
+    /* Contain negative `z-index` art inside the slide. */
+    isolation: isolate;
 }
 
 /* Disable default paragraph margins. */
@@ -29,6 +32,15 @@
 /* Allow spacing between consecutive paragraphs. */
 .slidev-layout p + p {
     margin-top: 0.75em;
+}
+
+/* Out-of-flow background container. */
+.slidev-layout > .slide-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
 }
 
 /* Out-of-flow overlay container. */

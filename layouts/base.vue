@@ -1,6 +1,6 @@
 <script setup lang="ts">
     // Imports.
-    import { type PropType } from "vue";
+    import { useSlots, computed, type PropType } from "vue";
     import SlideHeader from "../components/SlideHeader.vue";
     import SlideMain from "../components/SlideMain.vue";
     import SlideFooter from "../components/SlideFooter.vue";
@@ -29,11 +29,27 @@
         cardClass: { type: [String, Array, Object] as PropType<ClassValue> },
         areaClasses: { type: Object as PropType<AreaClasses> }
     });
+
+    // Get the active slots.
+    const slots = useSlots();
+
+    // Filter slots forwarded to `SlideMain`.
+    const mainSlots = computed(() =>
+        Object.keys(slots).filter(
+            // Exclude the `background`, `overlay`, and `default` slots.
+            (name) => !["background", "overlay", "default"].includes(name)
+        )
+    );
 </script>
 
 
 <template>
     <div class="slidev-layout layout-base">
+        <!-- Optional out-of-flow background. -->
+        <div v-if="$slots.background" class="slide-background">
+            <slot name="background" />
+        </div>
+
         <!-- Header. -->
         <SlideHeader
             :slide-title="props.slideTitle"
@@ -51,10 +67,7 @@
             :card-class="props.cardClass"
             :area-classes="props.areaClasses"
         >
-            <template
-                v-for="name in Object.keys($slots).filter((key) => key !== 'overlay')"
-                #[name]
-            >
+            <template v-for="name in mainSlots" #[name]>
                 <slot :name="name" />
             </template>
         </SlideMain>
