@@ -61,16 +61,24 @@
 
 
 <style scoped>
-    /* Minimal layout. */
+    /* Component defaults (i.e., layered to allow overriding). */
+    @layer components {
+        /* Minimal layout. */
+        .layout-minimal {
+            @apply font-300;
+
+            /* Define the grid. */
+            display: grid;
+            grid-template-rows: minmax(0, 1fr);
+        }
+    }
+
+    /* Layout geometry that competes with unlayered slide styles. */
     .layout-minimal {
-        @apply font-300;
+        /* Override the normalized slide padding. */
+        padding-block: var(--padding-minimal-block);
 
-        /* Handle the padding. */
-        padding-block: var(--padding-x-slide-content);
-
-        /* Define the grid. */
-        display: grid;
-        grid-template-rows: minmax(0, 1fr);
+        /* Define the slide height. */
         height: 100%;
     }
 </style>
