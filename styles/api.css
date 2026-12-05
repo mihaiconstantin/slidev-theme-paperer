@@ -1,0 +1,83 @@
+/* Public `CSS` `API` with (hopefully) sensible defaults. */
+
+/* Variables. */
+:root {
+    /* Font sizes. */
+    --paperer-slide-font-size: 1rem;
+    --paperer-heading-font-size: 1.05rem;
+    --paperer-list-font-size-min: 0.75rem;
+    --paperer-footer-font-size: 0.5rem;
+    --paperer-source-font-size: 0.4rem;
+
+    /* Slide header font sizes. */
+    --paperer-header-title-font-size: 1.1rem;
+    --paperer-header-title-font-size-no-subtitle: 1.25rem;
+    --paperer-header-subtitle-font-size: 0.55rem;
+
+    /* Presentation title typography. */
+    --paperer-presentation-title-font-size: 3rem;
+    --paperer-presentation-subtitle-font-size: 1.15rem;
+    --paperer-presentation-title-line-height: 4.25rem;
+    --paperer-presentation-title-font-weight: 200;
+    --paperer-presentation-subtitle-font-weight: 200;
+
+    /* Markdown heading font sizes. */
+    --paperer-content-h1-font-size: 1.4em;
+    --paperer-content-h2-font-size: 1.25em;
+    --paperer-content-h3-font-size: 1.125em;
+    --paperer-content-h4-font-size: 1em;
+    --paperer-content-h5-font-size: 0.95em;
+    --paperer-content-h6-font-size: 0.875em;
+
+    /* Line heights. */
+    --paperer-slide-line-height: 1.35;
+    --paperer-content-heading-line-height: 1.2;
+
+    /* Font weights. */
+    --paperer-content-heading-font-weight: 300;
+
+    /* Vertical spacing between content blocks. */
+    --paperer-content-gap: 0.75rem;
+
+    /* Progressive list spacing per nesting depth. */
+    --paperer-list-gap-1: 0.45em;
+    --paperer-list-gap-2: 0.25em;
+    --paperer-list-gap-3: 0.20em;
+
+    /* Component appearance. */
+    --paperer-card-border-radius: 0.45rem;
+
+    /* Component padding. */
+    --paperer-card-padding: 0.8rem;
+    --paperer-popover-padding: 1rem;
+    --paperer-heading-padding-inline-start: 0.75rem;
+    --paperer-header-title-padding-left: 1rem;
+    --paperer-header-padding-right: 2.5rem;
+
+    /* Slide geometry. */
+    --paperer-slide-column-gap: 1.25rem;
+    --paperer-slide-row-gap: 1rem;
+    --paperer-slide-inset-inline: 2.75rem;
+    --paperer-base-padding-top: 0.8rem;
+    --paperer-base-padding-bottom: 0.25rem;
+    --paperer-minimal-padding-block: 2.75rem;
+    --paperer-cover-padding-inline: 3.5rem;
+    --paperer-intro-padding-inline: 3.5rem;
+    --paperer-intro-padding-block-end: 1.25rem;
+    --paperer-header-height: 2.75rem;
+    --paperer-heading-row-height: 3rem;
+
+    /* Typography. */
+    --paperer-card-font-size: initial;
+    --paperer-card-line-height: initial;
+    --paperer-heading-line-height: initial;
+
+    /* Content spacing. */
+    --paperer-list-indent: 1.3em;
+    --paperer-list-content-gap: initial;
+    --paperer-alert-content-gap: 0.4em;
+
+    /* Source link decoration. */
+    --paperer-source-link-border-bottom: none;
+    --paperer-source-link-text-decoration: none;
+}
