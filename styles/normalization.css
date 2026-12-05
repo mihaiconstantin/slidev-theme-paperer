@@ -32,7 +32,7 @@
     /* Consolidate list indentation on the list container. */
     :is(ul, ol) {
         margin-block: 0;
-        padding-inline-start: var(--list-indent, 1.3em);
+        padding-inline-start: var(--paperer-list-indent, 1.3em);
     }
 
     /* Remove list item indentation and inherit the line height. */

@@ -97,7 +97,7 @@
 
     /* Restore the default indentation of top-level lists inside a card. */
     .card-list-unindent :is(ul, ol):not(li :is(ul, ol)) {
-        padding-inline-start: var(--list-indent, 1.3em);
+        padding-inline-start: var(--paperer-list-indent, 1.3em);
     }
 
     /* Mute prior items except an active parent. */

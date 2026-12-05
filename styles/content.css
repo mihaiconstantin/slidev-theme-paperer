@@ -3,32 +3,32 @@
     /* Define Markdown heading typography inside cards and popovers. */
     :where(.card:not(.card-flush, .card-media), .popover-card) {
         & > :is(h1, h2, h3, h4, h5, h6) {
-            line-height: var(--line-height-content-heading);
-            font-weight: var(--font-weight-content-heading);
+            line-height: var(--paperer-content-heading-line-height);
+            font-weight: var(--paperer-content-heading-font-weight);
         }
 
         & > h1 {
-            font-size: var(--font-size-content-h1);
+            font-size: var(--paperer-content-h1-font-size);
         }
 
         & > h2 {
-            font-size: var(--font-size-content-h2);
+            font-size: var(--paperer-content-h2-font-size);
         }
 
         & > h3 {
-            font-size: var(--font-size-content-h3);
+            font-size: var(--paperer-content-h3-font-size);
         }
 
         & > h4 {
-            font-size: var(--font-size-content-h4);
+            font-size: var(--paperer-content-h4-font-size);
         }
 
         & > h5 {
-            font-size: var(--font-size-content-h5);
+            font-size: var(--paperer-content-h5-font-size);
         }
 
         & > h6 {
-            font-size: var(--font-size-content-h6);
+            font-size: var(--paperer-content-h6-font-size);
             text-transform: none;
             letter-spacing: normal;
             opacity: 1;
@@ -37,16 +37,16 @@
 
     /* Space consecutive content blocks inside cards, popovers, list items and alerts. */
     :is(.card:not(:where(.card-flush, .card-media)), .popover-card) {
-        --flow-gap: var(--content-gap);
+        --flow-gap: var(--paperer-content-gap);
 
         /* Use the current list spacing for content inside list items. */
         :where(li) {
-            --flow-gap: var(--list-content-gap, var(--list-gap));
+            --flow-gap: var(--paperer-list-content-gap, var(--list-gap));
         }
 
         /* Use independent spacing for content inside Markdown alerts. */
         :where(.markdown-alert) > * {
-            --flow-gap: var(--alert-content-gap, 0.4em);
+            --flow-gap: var(--paperer-alert-content-gap, 0.4em);
         }
 
         :is(&, & :where(li, .markdown-alert)) > :where(
@@ -75,7 +75,7 @@
 
     /* Slightly step down font size on each nested list level. */
     :is(ul, ol) :is(ul, ol) {
-        font-size: min(1em, max(var(--font-size-list-min), 0.9em));
+        font-size: min(1em, max(var(--paperer-list-font-size-min), 0.9em));
     }
 
     /* Specify list styles. */
@@ -97,14 +97,14 @@
 
     /* Define progressive list spacing inside cards and popovers. */
     :is(.card, .popover-card) {
-        --list-gap: var(--list-gap-1);
+        --list-gap: var(--paperer-list-gap-1);
 
         :is(ul, ol) :is(ul, ol) {
-            --list-gap: var(--list-gap-2);
+            --list-gap: var(--paperer-list-gap-2);
         }
 
         :is(ul, ol) :is(ul, ol) :is(ul, ol) {
-            --list-gap: var(--list-gap-3);
+            --list-gap: var(--paperer-list-gap-3);
         }
 
         li + li,
