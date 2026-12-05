@@ -65,7 +65,7 @@
         if (props.areas?.length) {
             // Parse it and provide it.
             return props.areas
-                .map((row) => row.trim().replace(/^["']|["']$/g, ""))
+                .map((row) => row.trim().replace(/^["']|["']$/g, "").trim())
                 .filter(Boolean);
         }
 
