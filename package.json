@@ -27,6 +27,7 @@
     "dependencies": {
         "@fontsource-variable/fira-code": "^5.3.0",
         "@fontsource-variable/roboto": "^5.3.0",
+        "@iconify-json/lucide": "^1.2.164",
         "@slidev/types": "^53.2.0"
     },
     "devDependencies": {
