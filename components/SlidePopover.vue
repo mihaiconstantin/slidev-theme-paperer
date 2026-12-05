@@ -7,7 +7,7 @@
     const props = defineProps({
         // Backdrop effect applied to underlying slide content.
         effect: {
-            type: [String, Array, Object] as PropType<ClassValue>,
+            type: String,
             default: "blur-dim"
         },
 
@@ -19,11 +19,9 @@
 
         // Optional classes applied to `.popover-card` for clean overrides.
         cardClass: {
-            type: [String, Array, Object] as PropType<
-                string | string[] | Record<string, boolean>
-            >,
-             default: undefined
-         }
+            type: [String, Array, Object] as PropType<ClassValue>,
+            default: undefined
+        }
     });
 
     // Resolve popover card width.
