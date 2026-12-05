@@ -17,9 +17,13 @@
     /* Presentation title typography. */
     --paperer-presentation-title-font-size: 3rem;
     --paperer-presentation-subtitle-font-size: 1.15rem;
+    --paperer-presentation-author-font-size: medium;
+    --paperer-presentation-contact-font-size: 0.75rem;
     --paperer-presentation-title-line-height: 4.25rem;
-    --paperer-presentation-title-font-weight: 200;
+    --paperer-presentation-title-font-weight: 225;
     --paperer-presentation-subtitle-font-weight: 200;
+    --paperer-presentation-author-font-weight: 275;
+    --paperer-presentation-contact-font-weight: 225;
 
     /* Markdown heading font sizes. */
     --paperer-content-h1-font-size: 1.4em;

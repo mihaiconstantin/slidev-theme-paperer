@@ -101,16 +101,16 @@
 
         /* Author and contact typography. */
         .layout-intro section :deep(p) {
-            font-weight: 300;
 
             &:nth-of-type(1) {
-                font-size: medium;
+                font-weight: var(--paperer-presentation-author-font-weight);
+                font-size: var(--paperer-presentation-author-font-size);
             }
 
             &:nth-of-type(2) {
                 color: var(--color-darkblue);
-                font-weight: 200;
-                font-size: 0.75rem;
+                font-weight: var(--paperer-presentation-contact-font-weight);
+                font-size: var(--paperer-presentation-contact-font-size);
                 text-decoration: none;
             }
         }
