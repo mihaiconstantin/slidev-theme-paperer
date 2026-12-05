@@ -56,9 +56,8 @@
         const hasExplicitX = left !== undefined || right !== undefined;
 
         // Determine the vertical and horizontal sides of the selected corner.
-        const corner = typeof props.corner === "string" ? props.corner : "bottom-right";
-        const isTop = corner.startsWith("top-");
-        const isLeft = corner.endsWith("-left");
+        const isTop = props.corner.startsWith("top-");
+        const isLeft = props.corner.endsWith("-left");
 
         // Prefer explicit offsets, with fallback to the selected corner.
         return {
@@ -101,7 +100,7 @@
     /* Default source styling (i.e., layered to allow overriding). */
     @layer components {
         .slide-source {
-            font-size: var(--font-size-source);
+            font-size: var(--paperer-source-font-size);
             font-weight: 300;
             color: var(--color-muted);
             line-height: normal;
@@ -121,7 +120,7 @@
     .source-link,
     .source-link:hover,
     .source-link:focus {
-        border-bottom: var(--slide-source-link-border-bottom, none);
-        text-decoration: var(--slide-source-link-text-decoration, none);
+        border-bottom: var(--paperer-source-link-border-bottom, none);
+        text-decoration: var(--paperer-source-link-text-decoration, none);
     }
 </style>

@@ -203,7 +203,7 @@
                 );
 
                 return hasHeading
-                    ? "var(--height-slide-heading)"
+                    ? "var(--paperer-heading-row-height)"
                     : "minmax(0, 1fr)";
             })
             .join(" ");
@@ -289,9 +289,9 @@
             height: 100%;
             min-height: 0;
 
-            row-gap: var(--gap-slide-rows);
-            column-gap: var(--gap-slide-columns);
-            padding-inline: var(--padding-x-slide-content);
+            row-gap: var(--paperer-slide-row-gap);
+            column-gap: var(--paperer-slide-column-gap);
+            padding-inline: var(--paperer-slide-inset-inline);
 
             .area-h1 {
                 grid-area: h1;
@@ -318,10 +318,10 @@
             align-items: center;
             position: relative;
 
-            padding-inline-start: var(--padding-heading-inline-start);
-            border-radius: var(--card-radius);
-            font-size: var(--font-size-heading);
-            line-height: var(--line-height-heading, inherit);
+            padding-inline-start: var(--paperer-heading-padding-inline-start);
+            border-radius: var(--paperer-card-border-radius);
+            font-size: var(--paperer-heading-font-size);
+            line-height: var(--paperer-heading-line-height, inherit);
         }
 
         /* Card layout and appearance. */
@@ -333,10 +333,10 @@
             min-height: 0;
             position: relative;
 
-            padding: var(--padding-card);
-            border-radius: var(--card-radius);
-            font-size: var(--font-size-card, inherit);
-            line-height: var(--line-height-card, inherit);
+            padding: var(--paperer-card-padding);
+            border-radius: var(--paperer-card-border-radius);
+            font-size: var(--paperer-card-font-size, inherit);
+            line-height: var(--paperer-card-line-height, inherit);
         }
     }
 </style>

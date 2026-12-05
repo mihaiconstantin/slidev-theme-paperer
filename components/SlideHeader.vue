@@ -53,16 +53,16 @@
             @apply bg-header text-white dark:text-ink rounded-r-full shadow-1;
 
             display: grid;
-            grid-template-columns: var(--padding-x-slide-content) minmax(0, 1fr);
+            grid-template-columns: var(--paperer-slide-inset-inline) minmax(0, 1fr);
             grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
-            height: var(--height-slide-header);
+            height: var(--paperer-header-height);
             justify-self: start;
 
             box-sizing: border-box;
             width: fit-content;
-            min-width: calc(50% - var(--gap-slide-columns) / 2);
-            max-width: calc(100% - var(--padding-x-slide-content));
-            padding-right: var(--padding-header-right);
+            min-width: calc(50% - var(--paperer-slide-column-gap) / 2);
+            max-width: calc(100% - var(--paperer-slide-inset-inline));
+            padding-right: var(--paperer-header-padding-right);
 
             .stripes {
                 grid-column: 1;
@@ -73,11 +73,11 @@
             }
 
             .title {
-                padding-left: var(--padding-header-title-left);
+                padding-left: var(--paperer-header-title-padding-left);
                 align-self: end;
 
                 /* Use a smaller title font size when a subtitle is present. */
-                font-size: var(--font-size-header-title);
+                font-size: var(--paperer-header-title-font-size);
             }
 
             .subtitle {
@@ -85,7 +85,7 @@
 
                 align-self: start;
                 line-height: 1.1;
-                font-size: var(--font-size-header-subtitle);
+                font-size: var(--paperer-header-subtitle-font-size);
             }
 
             /* Adjust the header layout and title font size when there is no subtitle. */
@@ -96,7 +96,7 @@
                     align-self: center;
 
                     /* Use a larger font size. */
-                    font-size: var(--font-size-header-title-no-subtitle);
+                    font-size: var(--paperer-header-title-font-size-no-subtitle);
                 }
             }
         }

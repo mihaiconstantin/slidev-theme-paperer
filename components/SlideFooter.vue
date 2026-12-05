@@ -102,8 +102,8 @@
     @layer components {
         /* Footer layout. */
         .footer {
-            padding-inline: var(--padding-x-slide-content);
-            font-size: var(--font-size-footer);
+            padding-inline: var(--paperer-slide-inset-inline);
+            font-size: var(--paperer-footer-font-size);
             color: var(--color-lightblue);
             font-weight: 400;
             display: flex;

@@ -48,7 +48,7 @@
             z-index: 10;
             display: grid;
             place-items: center;
-            padding-inline: var(--padding-x-slide-content);
+            padding-inline: var(--paperer-slide-inset-inline);
         }
 
         /* Default card styling (i.e., layered to prioritize `cardClass` classes). */
@@ -58,10 +58,10 @@
             width: v-bind(popoverWidth);
             max-width: 100%;
 
-            padding: var(--padding-popover);
-            border-radius: var(--card-radius);
-            font-size: var(--font-size-card, inherit);
-            line-height: var(--line-height-card, inherit);
+            padding: var(--paperer-popover-padding);
+            border-radius: var(--paperer-card-border-radius);
+            font-size: var(--paperer-card-font-size, inherit);
+            line-height: var(--paperer-card-line-height, inherit);
         }
     }
 
