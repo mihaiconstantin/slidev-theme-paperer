@@ -100,7 +100,7 @@
     /* Default source styling (i.e., layered to allow overriding). */
     @layer components {
         .slide-source {
-            font-size: 0.4rem;
+            font-size: var(--font-size-source);
             font-weight: 300;
             color: var(--color-muted);
             line-height: normal;
