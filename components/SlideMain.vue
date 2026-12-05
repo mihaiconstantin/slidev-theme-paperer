@@ -201,7 +201,10 @@
                 const hasHeading = tokens.some(
                     (token) => token === "h1" || token === "h2"
                 );
-                return hasHeading ? "3rem" : "minmax(0, 1fr)";
+
+                return hasHeading
+                    ? "var(--height-slide-heading)"
+                    : "minmax(0, 1fr)";
             })
             .join(" ");
     });
@@ -275,58 +278,65 @@
 
 
 <style scoped>
-    /* Default spacing and area styling (i.e., layered to allow overriding). */
+    /* Component defaults (i.e., layered to allow overriding). */
     @layer components {
+        /* Main content layout. */
         .main {
+            display: grid;
+            grid-template-areas: v-bind(gridAreas);
+            grid-template-rows: v-bind(gridRows);
+            grid-template-columns: v-bind(gridColumns);
+            height: 100%;
+            min-height: 0;
+
             row-gap: var(--gap-slide-rows);
             column-gap: var(--gap-slide-columns);
             padding-inline: var(--padding-x-slide-content);
+
+            .area-h1 {
+                grid-area: h1;
+            }
+
+            .area-h2 {
+                grid-area: h2;
+            }
+
+            .area-c1 {
+                grid-area: c1;
+            }
+
+            .area-c2 {
+                grid-area: c2;
+            }
         }
 
+        /* Heading layout and appearance. */
         .heading {
-            @apply shadow-3 pl-3 bg-canvas dark:bg-surface;
+            @apply shadow-3 bg-canvas dark:bg-surface;
 
             display: grid;
             align-items: center;
             position: relative;
+
+            padding-inline-start: var(--padding-heading-inline-start);
+            border-radius: var(--card-radius);
+            font-size: var(--font-size-heading);
+            line-height: var(--line-height-heading, inherit);
         }
 
+        /* Card layout and appearance. */
         .card {
-            @apply shadow-3 p-3 bg-canvas dark:bg-surface;
+            @apply shadow-3 bg-canvas dark:bg-surface;
 
             width: v-bind(cardWidthStyle);
             justify-self: v-bind(cardJustifySelf);
-            position: relative;
-        }
-    }
-
-    /* Main content layout. */
-    .main {
-        display: grid;
-        grid-template-areas: v-bind(gridAreas);
-        grid-template-rows: v-bind(gridRows);
-        grid-template-columns: v-bind(gridColumns);
-        height: 100%;
-        min-height: 0;
-
-        .card {
             min-height: 0;
-        }
+            position: relative;
 
-        .area-h1 {
-            grid-area: h1;
-        }
-
-        .area-h2 {
-            grid-area: h2;
-        }
-
-        .area-c1 {
-            grid-area: c1;
-        }
-
-        .area-c2 {
-            grid-area: c2;
+            padding: var(--padding-card);
+            border-radius: var(--card-radius);
+            font-size: var(--font-size-card, inherit);
+            line-height: var(--line-height-card, inherit);
         }
     }
 </style>
