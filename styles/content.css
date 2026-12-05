@@ -135,6 +135,24 @@
         border-bottom: none;
         text-decoration: none;
     }
+
+    /* Markdown alert typography and geometry. */
+    .markdown-alert {
+        font-size: 0.85em;
+        border-left-width: 0.25em;
+        padding: 0.75em;
+
+        .markdown-alert-title {
+            font-size: 1em;
+            font-weight: 400;
+            line-height: 1.25;
+        }
+    }
+
+    /* Adaptive alert colors. */
+    .markdown-alert-tip {
+        --color-tip: var(--color-darkgreen);
+    }
 }
 
 /* Configurable content appearance defaults. */
@@ -143,5 +161,11 @@
     .slidev-layout .slidev-code-wrapper {
         @apply shadow-2;
         border-radius: var(--slidev-code-radius);
+    }
+
+    /* Default appearance of Markdown alerts. */
+    .slidev-layout .markdown-alert {
+        @apply shadow-1;
+        border-radius: var(--paperer-card-border-radius);
     }
 }
