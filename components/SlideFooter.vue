@@ -98,32 +98,36 @@
 
 
 <style scoped>
-    /* Footer layout. */
-    .footer {
-        padding-inline: var(--padding-x-slide-content);
-        font-size: 0.5rem;
-        color: var(--color-lightblue);
-        font-weight: 400;
-        display: flex;
-        align-items: center;
-
-        & a[href^="mailto:"] {
-            border-bottom: 0;
-        }
-
-        & .slide-number {
-            font-weight: 200;
-            display: inline-flex;
+    /* Component defaults (i.e., layered to allow overriding). */
+    @layer components {
+        /* Footer layout. */
+        .footer {
+            padding-inline: var(--padding-x-slide-content);
+            font-size: var(--font-size-footer);
+            color: var(--color-lightblue);
+            font-weight: 400;
+            display: flex;
             align-items: center;
 
-            & .current-slide-number {
-                font-weight: 400;
-            }
+            & .slide-number {
+                font-weight: 200;
+                display: inline-flex;
+                align-items: center;
 
-            & .slide-number-separator {
-                opacity: 0.9;
-                font-size: 0.4rem;
+                & .current-slide-number {
+                    font-weight: 400;
+                }
+
+                & .slide-number-separator {
+                    opacity: 0.9;
+                    font-size: 0.8em;
+                }
             }
         }
+    }
+
+    /* Override the default `Slidev` email link border. */
+    .footer a[href^="mailto:"] {
+        border-bottom: 0;
     }
 </style>
