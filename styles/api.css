@@ -79,7 +79,7 @@
     /* Content spacing. */
     --paperer-list-indent: 1.3em;
     --paperer-list-content-gap: initial;
-    --paperer-alert-content-gap: 0.4em;
+    --paperer-alert-content-gap: 0.3em;
 
     /* Source link decoration. */
     --paperer-source-link-border-bottom: none;
