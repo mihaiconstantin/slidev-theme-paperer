@@ -56,8 +56,9 @@
         const hasExplicitX = left !== undefined || right !== undefined;
 
         // Determine the vertical and horizontal sides of the selected corner.
-        const isTop = props.corner.startsWith("top-");
-        const isLeft = props.corner.endsWith("-left");
+        const corner = typeof props.corner === "string" ? props.corner : "bottom-right";
+        const isTop = corner.startsWith("top-");
+        const isLeft = corner.endsWith("-left");
 
         // Prefer explicit offsets, with fallback to the selected corner.
         return {
