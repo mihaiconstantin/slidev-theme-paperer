@@ -37,14 +37,19 @@
 
 
 <template>
-    <div class="slidev-layout layout-intro h-full flex flex-col pb-5" :style="style">
+    <div class="slidev-layout layout-intro h-full flex flex-col" :style="style">
         <!-- Header. -->
-        <header class="my-auto text-center">
-            <slot />
+        <header class="mb-auto mt-40 text-center">
+            <div class="intro-title" role="heading" aria-level="1">
+                <slot name="title" />
+            </div>
+            <div v-if="$slots.subtitle" class="intro-subtitle">
+                <slot name="subtitle" />
+            </div>
         </header>
 
         <!-- Details. -->
-        <section class="text-right space-y-1 mb-10">
+        <section class="text-right space-y-0.5 mb-10">
             <slot name="author" />
             <slot name="contact" />
         </section>
@@ -65,30 +70,49 @@
 
 
 <style scoped>
+    /* Override the normalized slide padding. */
     .layout-intro {
-        padding-inline: 3.5rem;
+        padding-inline: var(--padding-intro-inline);
+        padding-block-end: var(--padding-intro-bottom);
     }
 
+    /* Override the upstream presentation title typography. */
     .layout-intro :deep(h1) {
-        font-size: 3rem;
-        line-height: 4.25rem;
-        font-weight: 200;
-        margin-bottom: 0;
+        font-size: var(--font-size-presentation-title);
+        line-height: var(--line-height-presentation-title);
+        font-weight: var(--font-weight-presentation-title);
     }
 
-    .layout-intro section :deep(p) {
-        margin: 0;
-        font-weight: 300;
-
-        &:nth-of-type(1) {
-            font-size: medium;
+    /* Component defaults (i.e., layered to allow overriding). */
+    @layer components {
+        /* Presentation title typography. */
+        .intro-title {
+            font-size: var(--font-size-presentation-title);
+            line-height: var(--line-height-presentation-title);
+            font-weight: var(--font-weight-presentation-title);
         }
 
-        &:nth-of-type(2) {
-            color: var(--color-darkblue);
-            font-weight: 200;
-            font-size: 0.75rem;
-            text-decoration: none;
+        /* Presentation subtitle typography. */
+        .intro-subtitle {
+            margin-top: 0.5rem;
+            font-size: var(--font-size-presentation-subtitle);
+            font-weight: var(--font-weight-presentation-subtitle);
+        }
+
+        /* Author and contact typography. */
+        .layout-intro section :deep(p) {
+            font-weight: 300;
+
+            &:nth-of-type(1) {
+                font-size: medium;
+            }
+
+            &:nth-of-type(2) {
+                color: var(--color-darkblue);
+                font-weight: 200;
+                font-size: 0.75rem;
+                text-decoration: none;
+            }
         }
     }
 
@@ -113,7 +137,7 @@
 
     /* Respect reduced-motion preferences. */
     @media (prefers-reduced-motion: reduce) {
-        .logo-color-animation {
+        html.dark .logo-color-animation {
             animation: none;
         }
     }
