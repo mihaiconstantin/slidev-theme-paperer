@@ -7,8 +7,8 @@
         aria-hidden="true"
     >
         <!-- Large decorative circles clipped by the slide edges. -->
-        <circle cx="56.3" cy="1073.5" r="172.8" class="fill-muted" />
-        <circle cx="1362.2" cy="-47.6" r="172.8" class="fill-navy" />
+        <circle cx="56.3" cy="1073.5" r="172.8" class="fill-lightblue/90 dark:fill-lightblue/60" />
+        <circle cx="1362.2" cy="-47.6" r="172.8" class="fill-header" />
 
         <!-- Thin network edges at ten percent opacity. -->
         <g class="stroke-muted" stroke-opacity=".1" stroke-width="1.5">
@@ -20,16 +20,13 @@
         </g>
 
         <!-- Filled network nodes. -->
-        <g class="fill-muted">
+        <g class="fill-lightblue/90 dark:fill-lightblue/60">
             <circle cx="99.5" cy="188.5" r="9.2" />
             <circle cx="209.5" cy="587.6" r="19.6" />
             <circle cx="1064.6" cy="355.9" r="23.8" />
             <circle cx="850.5" cy="1003.4" r="13.8" />
             <circle cx="1613.7" cy="534.4" r="32.1" />
         </g>
-
-        <!-- Outlined node between the biography card and the network. -->
-        <circle cx="773.4" cy="784.4" r="37.2" class="stroke-steel" stroke-width="4" />
     </svg>
 </template>
 
