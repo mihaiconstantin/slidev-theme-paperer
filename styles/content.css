@@ -174,7 +174,7 @@
 @layer components {
     /* Default shadow on code wrappers. */
     .slidev-layout .slidev-code-wrapper {
-        @apply shadow-2;
+        @apply shadow-1;
         border-radius: var(--slidev-code-radius);
     }
 
