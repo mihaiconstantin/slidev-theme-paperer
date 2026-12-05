@@ -34,14 +34,15 @@
 
 
 <style scoped>
-.layout-cover {
-    padding-inline: 3.5rem;
-}
+    /* Override the normalized slide padding. */
+    .layout-cover {
+        padding-inline: var(--padding-cover-inline);
+    }
 
-.layout-cover :deep(h1) {
-    font-size: 3rem;
-    line-height: 4.25rem;
-    font-weight: 200;
-    margin-bottom: 0;
-}
+    /* Override the upstream presentation title typography. */
+    .layout-cover :deep(h1) {
+        font-size: var(--font-size-presentation-title);
+        line-height: var(--line-height-presentation-title);
+        font-weight: var(--font-weight-presentation-title);
+    }
 </style>
