@@ -84,18 +84,26 @@
 
 
 <style scoped>
-    /* Base layout. */
+    /* Component defaults (i.e., layered to allow overriding). */
+    @layer components {
+        /* Base layout. */
+        .layout-base {
+            @apply font-300;
+
+            /* Define the grid. */
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr) auto;
+            row-gap: var(--gap-slide-rows);
+        }
+    }
+
+    /* Layout geometry that competes with unlayered slide styles. */
     .layout-base {
-        @apply font-300;
+        /* Override the normalized slide padding. */
+        padding-top: var(--padding-base-top);
+        padding-bottom: var(--padding-base-bottom);
 
-        /* Handle the padding. */
-        padding-top: 0.8rem;
-        padding-bottom: 0.25rem;
-
-        /* Define the grid. */
-        display: grid;
-        grid-template-rows: auto minmax(0, 1fr) auto;
-        row-gap: var(--gap-slide-rows);
+        /* Define the slide height. */
         height: 100%;
     }
 </style>
