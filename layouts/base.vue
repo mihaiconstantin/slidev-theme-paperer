@@ -93,15 +93,15 @@
             /* Define the grid. */
             display: grid;
             grid-template-rows: auto minmax(0, 1fr) auto;
-            row-gap: var(--gap-slide-rows);
+            row-gap: var(--paperer-slide-row-gap);
         }
     }
 
     /* Layout geometry that competes with unlayered slide styles. */
     .layout-base {
         /* Override the normalized slide padding. */
-        padding-top: var(--padding-base-top);
-        padding-bottom: var(--padding-base-bottom);
+        padding-top: var(--paperer-base-padding-top);
+        padding-bottom: var(--paperer-base-padding-bottom);
 
         /* Define the slide height. */
         height: 100%;

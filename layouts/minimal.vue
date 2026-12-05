@@ -76,7 +76,7 @@
     /* Layout geometry that competes with unlayered slide styles. */
     .layout-minimal {
         /* Override the normalized slide padding. */
-        padding-block: var(--padding-minimal-block);
+        padding-block: var(--paperer-minimal-padding-block);
 
         /* Define the slide height. */
         height: 100%;

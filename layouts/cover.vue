@@ -36,13 +36,13 @@
 <style scoped>
     /* Override the normalized slide padding. */
     .layout-cover {
-        padding-inline: var(--padding-cover-inline);
+        padding-inline: var(--paperer-cover-padding-inline);
     }
 
     /* Override the upstream presentation title typography. */
     .layout-cover :deep(h1) {
-        font-size: var(--font-size-presentation-title);
-        line-height: var(--line-height-presentation-title);
-        font-weight: var(--font-weight-presentation-title);
+        font-size: var(--paperer-presentation-title-font-size);
+        line-height: var(--paperer-presentation-title-line-height);
+        font-weight: var(--paperer-presentation-title-font-weight);
     }
 </style>

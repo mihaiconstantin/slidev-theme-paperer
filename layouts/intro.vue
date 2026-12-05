@@ -72,31 +72,31 @@
 <style scoped>
     /* Override the normalized slide padding. */
     .layout-intro {
-        padding-inline: var(--padding-intro-inline);
-        padding-block-end: var(--padding-intro-bottom);
+        padding-inline: var(--paperer-intro-padding-inline);
+        padding-block-end: var(--paperer-intro-padding-block-end);
     }
 
     /* Override the upstream presentation title typography. */
     .layout-intro :deep(h1) {
-        font-size: var(--font-size-presentation-title);
-        line-height: var(--line-height-presentation-title);
-        font-weight: var(--font-weight-presentation-title);
+        font-size: var(--paperer-presentation-title-font-size);
+        line-height: var(--paperer-presentation-title-line-height);
+        font-weight: var(--paperer-presentation-title-font-weight);
     }
 
     /* Component defaults (i.e., layered to allow overriding). */
     @layer components {
         /* Presentation title typography. */
         .intro-title {
-            font-size: var(--font-size-presentation-title);
-            line-height: var(--line-height-presentation-title);
-            font-weight: var(--font-weight-presentation-title);
+            font-size: var(--paperer-presentation-title-font-size);
+            line-height: var(--paperer-presentation-title-line-height);
+            font-weight: var(--paperer-presentation-title-font-weight);
         }
 
         /* Presentation subtitle typography. */
         .intro-subtitle {
             margin-top: 0.5rem;
-            font-size: var(--font-size-presentation-subtitle);
-            font-weight: var(--font-weight-presentation-subtitle);
+            font-size: var(--paperer-presentation-subtitle-font-size);
+            font-weight: var(--paperer-presentation-subtitle-font-weight);
         }
 
         /* Author and contact typography. */
