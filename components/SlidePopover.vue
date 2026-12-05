@@ -41,29 +41,34 @@
 
 
 <style scoped>
-    /* Default card styling (i.e., layered to prioritize `cardClass` classes). */
+    /* Component defaults (i.e., layered to allow overriding). */
     @layer components {
+        /* Centering wrapper (i.e., inherits `pointer-events` from `.slide-overlay`). */
+        .slide-popover {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            display: grid;
+            place-items: center;
+            padding-inline: var(--padding-x-slide-content);
+        }
+
+        /* Default card styling (i.e., layered to prioritize `cardClass` classes). */
         .popover-card {
-            @apply shadow-4 p-4 bg-canvas dark:bg-surface;
+            @apply shadow-4 bg-canvas dark:bg-surface;
 
             width: v-bind(popoverWidth);
             max-width: 100%;
+
+            padding: var(--padding-popover);
+            border-radius: var(--card-radius);
+            font-size: var(--font-size-card, inherit);
+            line-height: var(--line-height-card, inherit);
         }
     }
 
-    /* Centering wrapper (i.e., inherits `pointer-events` from `.slide-overlay`). */
-    .slide-popover {
-        position: absolute;
-        inset: 0;
-        z-index: 10;
-        display: grid;
-        place-items: center;
-        padding-inline: var(--padding-x-slide-content);
-
-        &:not(.slidev-vclick-hidden) {
-            .popover-card {
-                pointer-events: auto;
-            }
-        }
+    /* Enable pointer interaction only on visible popover cards. */
+    .slide-popover:not(.slidev-vclick-hidden) .popover-card {
+        pointer-events: auto;
     }
 </style>
