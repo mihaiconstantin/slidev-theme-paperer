@@ -1,37 +1,84 @@
 /* This file contains global styles for the slide layout. */
 
+/* Variables. */
+:root {
+    /* Font sizes. */
+    --font-size-base: 1rem;
+    --font-size-heading: 1.05rem;
+    --font-size-list-min: 0.75rem;
+    --font-size-footer: 0.5rem;
+    --font-size-source: 0.4rem;
+
+    /* Slide header font sizes. */
+    --font-size-header-title: 1.1rem;
+    --font-size-header-title-no-subtitle: 1.25rem;
+    --font-size-header-subtitle: 0.55rem;
+
+    /* Presentation title typography. */
+    --font-size-presentation-title: 3rem;
+    --font-size-presentation-subtitle: 1.15rem;
+    --line-height-presentation-title: 4.25rem;
+    --font-weight-presentation-title: 200;
+    --font-weight-presentation-subtitle: 200;
+
+    /* Markdown heading font sizes. */
+    --font-size-content-h1: 1.4em;
+    --font-size-content-h2: 1.25em;
+    --font-size-content-h3: 1.125em;
+    --font-size-content-h4: 1em;
+    --font-size-content-h5: 0.95em;
+    --font-size-content-h6: 0.875em;
+
+    /* Line heights. */
+    --line-height-base: 1.35;
+    --line-height-content-heading: 1.2;
+
+    /* Font weights. */
+    --font-weight-content-heading: 300;
+
+    /* Vertical spacing between content blocks. */
+    --content-gap: 0.75rem;
+
+    /* Progressive list spacing per nesting depth. */
+    --list-gap-1: 0.45em;
+    --list-gap-2: 0.25em;
+    --list-gap-3: 0.20em;
+
+    /* Component appearance. */
+    --card-radius: 0.45rem;
+
+    /* Component padding. */
+    --padding-card: 0.8rem;
+    --padding-popover: 1rem;
+    --padding-heading-inline-start: 0.75rem;
+    --padding-header-title-left: 1rem;
+    --padding-header-right: 2.5rem;
+
+    /* Slide geometry. */
+    --gap-slide-columns: 1.25rem;
+    --gap-slide-rows: 1rem;
+    --padding-x-slide-content: 2.75rem;
+    --padding-base-top: 0.8rem;
+    --padding-base-bottom: 0.25rem;
+    --padding-minimal-block: 2.75rem;
+    --padding-cover-inline: 3.5rem;
+    --padding-intro-inline: 3.5rem;
+    --padding-intro-bottom: 1.25rem;
+    --height-slide-header: 2.75rem;
+    --height-slide-heading: 3rem;
+}
+
 /* Slide layout styles. */
 .slidev-layout {
-    /* Define the gaps. */
-    --gap-slide-columns: 1.5rem;
-    --gap-slide-rows: 1rem;
-    --padding-x-slide-content: 3rem;
-
-    /* Fix the header height. */
-    --height-slide-header: 2.75rem;
-
-    /* Full-bleed slides, with children owning the padding. */
-    padding-inline: 0;
-
-    /* Remove margin `y` from code wrappers. */
-    --slidev-code-margin: 0;
+    /* Define the base typography. */
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
 
     /* Anchor out-of-flow slide overlays to the slide canvas. */
     position: relative;
 
     /* Contain negative `z-index` art inside the slide. */
     isolation: isolate;
-}
-
-/* Disable default paragraph margins. */
-.slidev-layout p {
-    margin: 0;
-    line-height: inherit;
-}
-
-/* Allow spacing between consecutive paragraphs. */
-.slidev-layout p + p {
-    margin-top: 0.75em;
 }
 
 /* Out-of-flow background container. */
@@ -63,34 +110,4 @@
 .slidev-layout:has(> .slide-overlay .slide-popover[data-effect="blur-dim"]:not(.slidev-vclick-hidden)) > :not(.slide-overlay) {
     filter: blur(4px);
     opacity: 0.35;
-}
-
-
-/* Debugging outlines classes. */
-.oy > * {
-  outline: 0.5px dashed var(--color-darkyellow);
-}
-
-.oo > * {
-  outline: 0.5px dashed var(--color-darkorange);
-}
-
-.br {
-    border: 1px solid red;
-}
-
-.bb {
-    border: 1px solid blue;
-}
-
-.bg {
-    border: 1px solid green;
-}
-
-.bp {
-    border: 1px solid purple;
-}
-
-.by {
-    border: 1px solid yellow;
 }

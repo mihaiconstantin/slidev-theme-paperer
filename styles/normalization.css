@@ -1,0 +1,55 @@
+/* Neutralize upstream layout and content spacing defaults. */
+.slidev-layout {
+    /* Remove the default slide padding and inherit the font size. */
+    padding: 0;
+    font-size: inherit;
+
+    /* Remove external spacing around code blocks. */
+    --slidev-code-margin: 0;
+
+    /* Normalize paragraph spacing and line height. */
+    p {
+        margin: 0;
+        line-height: inherit;
+    }
+
+    /* Remove external spacing around headings. */
+    :is(h1, h2, h3, h4, h5, h6) {
+        margin-block: 0;
+    }
+
+    /* Remove optical heading offsets imposed by Slidev. */
+    :is(h1, h6),
+    [dir] :is(h1, h6) {
+        margin-inline: 0;
+    }
+
+    /* Remove the additional top padding on level-six headings. */
+    h6 {
+        padding-block-start: 0;
+    }
+
+    /* Consolidate list indentation on the list container. */
+    :is(ul, ol) {
+        margin-block: 0;
+        padding-inline-start: var(--list-indent, 1.3em);
+    }
+
+    /* Remove list item indentation and inherit the line height. */
+    li,
+    [dir] li {
+        margin-inline: 0;
+        padding-inline: 0;
+        line-height: inherit;
+    }
+
+    /* Remove external spacing around display equations. */
+    .katex-display {
+        margin-block: 0;
+    }
+
+    /* Remove external spacing around Markdown alerts. */
+    .markdown-alert {
+        margin-block: 0;
+    }
+}

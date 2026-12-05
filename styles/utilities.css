@@ -1,0 +1,181 @@
+@layer components {
+    /* Flush full-bleed card content. */
+    .slidev-layout .card.card-flush {
+        --slidev-code-radius: 0px;
+        --slidev-code-margin: 0px;
+
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 0;
+        overflow: hidden;
+
+        /* Code blocks. */
+        & > .slidev-code-wrapper {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: none;
+            border-radius: 0;
+
+            & > pre {
+                flex: 1;
+                min-height: 0;
+                overflow: auto;
+            }
+        }
+
+        /* Markdown-wrapped images. */
+        & > p:has(> img:only-child) {
+            flex: 1;
+            min-height: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Direct or Markdown-wrapped media. */
+        & > img,
+        & > video,
+        & > p:has(> img:only-child) > img {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Prevent dragging of direct or Markdown-wrapped images. */
+        & > img,
+        & > p:has(> img:only-child) > img {
+            -webkit-user-drag: none;
+        }
+
+        /* Modifier for uncropped figures. */
+        &.card-contain > img,
+        &.card-contain > video,
+        &.card-contain > p:has(> img:only-child) > img {
+            object-fit: contain;
+        }
+    }
+
+    /* Media card (i.e., fits and centers single images inside `.card`). */
+    .slidev-layout .card-media {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        /* Allow at most one direct child, excluding `.slide-source` elements. */
+        &:not(:has(> :nth-child(2 of :where(:not(.slide-source))))) {
+            & > p:has(> img:only-child) {
+                display: contents;
+            }
+
+            & > img,
+            & > p:has(> img:only-child) > img {
+                display: block;
+                min-width: 0;
+                min-height: 0;
+                max-width: 100%;
+                max-height: 100%;
+                object-fit: contain;
+                user-select: none;
+                -webkit-user-drag: none;
+            }
+        }
+    }
+}
+
+/* Content formatting modifiers. */
+.slidev-layout {
+    /* Indent top-level lists to second-level depth inside a card. */
+    .card-list-indent :is(ul, ol):not(li :is(ul, ol)) {
+        padding-inline-start: 2.5em;
+    }
+
+    /* Restore the default indentation of top-level lists inside a card. */
+    .card-list-unindent :is(ul, ol):not(li :is(ul, ol)) {
+        padding-inline-start: var(--list-indent, 1.3em);
+    }
+
+    /* Mute prior items except an active parent. */
+    .card-list-mute-prior li.slidev-vclick-prior:not(:has(.slidev-vclick-current)) {
+        opacity: 0.4;
+
+        /* Prevent double-muting nested children. */
+        li.slidev-vclick-prior:not(.slidev-vclick-hidden) {
+            opacity: 1;
+        }
+    }
+
+    /* Restore top-level opacity once all clicks in the card have passed. */
+    /* .card-list-mute-prior.unmute-after:not(:has(.slidev-vclick-current, .slidev-vclick-hidden)) li.slidev-vclick-prior:not(li li) { */
+        /* opacity: 1; */
+    /* } */
+
+    /* Collapse nested sub-lists once moved past the parent list item. */
+    .card-list-collapse-prior :is(li.slidev-vclick-hidden, li.slidev-vclick-prior:not(:has(.slidev-vclick-current))) > :is(ul, ol) {
+        display: none;
+    }
+
+    /* Collapse hidden click targets. */
+    .collapse-hidden.slidev-vclick-hidden {
+        display: none;
+    }
+
+    /* Remove link decoration. */
+    .no-decoration,
+    .no-decoration:hover,
+    .no-decoration:focus {
+        border-bottom: none;
+        text-decoration: none;
+    }
+
+    /* Popover card for questions. */
+    .popover-question {
+        text-align: center;
+        background-color: var(--color-darkgreen);
+        color: var(--color-white);
+
+        .dark & {
+            background-color: var(--color-darkgreen-700);
+        }
+    }
+
+    /* Popover card for remarks. */
+    .popover-remark {
+        text-align: center;
+        background-color: var(--color-header);
+        color: var(--color-white);
+    }
+
+    /* Marking text. */
+    .mark {
+        --highlight-color: color-mix(in srgb, var(--color-darkblue) 15%, transparent);
+
+        .dark & {
+            --highlight-color: color-mix(in srgb, var(--color-lightblue) 20%, transparent);
+        }
+
+        border-image-source: linear-gradient(
+            178deg,
+            transparent 8%,
+            var(--highlight-color) 9%,
+            var(--highlight-color) 91%,
+            transparent 92%
+        );
+        border-image-slice: 0 fill;
+        border-image-width: 0;
+        border-image-outset: 0 0.15em;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+    }
+
+    /* Secondary text. */
+    .detail {
+        font-size: 0.75rem;
+        color: var(--color-lightblue);
+    }
+}

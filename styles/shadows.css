@@ -15,10 +15,3 @@ html.dark {
     --shadow-4: 0 4px 8px rgb(0 0 0 / 0.30), 0 8px 18px rgb(0 0 0 / 0.18);
     --shadow-5: 0 6px 12px rgb(0 0 0 / 0.32), 0 12px 24px rgb(0 0 0 / 0.20);
 }
-
-/* Shadow classes. */
-.shadow-1 { box-shadow: var(--shadow-1); }
-.shadow-2 { box-shadow: var(--shadow-2); }
-.shadow-3 { box-shadow: var(--shadow-3); }
-.shadow-4 { box-shadow: var(--shadow-4); }
-.shadow-5 { box-shadow: var(--shadow-5); }

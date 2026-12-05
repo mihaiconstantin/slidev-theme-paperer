@@ -1,0 +1,140 @@
+/* Default content styles. */
+.slidev-layout {
+    /* Define Markdown heading typography inside cards and popovers. */
+    :where(.card:not(.card-flush, .card-media), .popover-card) {
+        & > :is(h1, h2, h3, h4, h5, h6) {
+            line-height: var(--line-height-content-heading);
+            font-weight: var(--font-weight-content-heading);
+        }
+
+        & > h1 {
+            font-size: var(--font-size-content-h1);
+        }
+
+        & > h2 {
+            font-size: var(--font-size-content-h2);
+        }
+
+        & > h3 {
+            font-size: var(--font-size-content-h3);
+        }
+
+        & > h4 {
+            font-size: var(--font-size-content-h4);
+        }
+
+        & > h5 {
+            font-size: var(--font-size-content-h5);
+        }
+
+        & > h6 {
+            font-size: var(--font-size-content-h6);
+            text-transform: none;
+            letter-spacing: normal;
+            opacity: 1;
+        }
+    }
+
+    /* Space consecutive content blocks inside cards, popovers, list items and alerts. */
+    :is(.card:not(:where(.card-flush, .card-media)), .popover-card) {
+        --flow-gap: var(--content-gap);
+
+        /* Use the current list spacing for content inside list items. */
+        :where(li) {
+            --flow-gap: var(--list-content-gap, var(--list-gap));
+        }
+
+        /* Use independent spacing for content inside Markdown alerts. */
+        :where(.markdown-alert) > * {
+            --flow-gap: var(--alert-content-gap, 0.4em);
+        }
+
+        :is(&, & :where(li, .markdown-alert)) > :where(
+            p, ul, ol, h1, h2, h3, h4, h5, h6,
+            table, blockquote, figure, img, video, pre, hr,
+            .slidev-katex-wrapper,
+            .slidev-code-wrapper,
+            .slidev-code-group,
+            .markdown-alert
+        ) + :where(
+            p, ul, ol, h1, h2, h3, h4, h5, h6,
+            table, blockquote, figure, img, video, pre, hr,
+            .slidev-katex-wrapper,
+            .slidev-code-wrapper,
+            .slidev-code-group,
+            .markdown-alert
+        ) {
+            margin-block-start: var(--flow-gap);
+
+            /* Respect Slidev's important code wrapper margin. */
+            &:where(.slidev-code-wrapper) {
+                --slidev-code-margin: var(--flow-gap) 0 0;
+            }
+        }
+    }
+
+    /* Slightly step down font size on each nested list level. */
+    :is(ul, ol) :is(ul, ol) {
+        font-size: min(1em, max(var(--font-size-list-min), 0.9em));
+    }
+
+    /* Specify list styles. */
+    ul {
+        list-style-type: disc;
+    }
+
+    ul ul {
+        list-style-type: disc;
+    }
+
+    ul ul ul {
+        list-style-type: circle;
+    }
+
+    ul ul ul ul {
+        list-style-type: square;
+    }
+
+    /* Define progressive list spacing inside cards and popovers. */
+    :is(.card, .popover-card) {
+        --list-gap: var(--list-gap-1);
+
+        :is(ul, ol) :is(ul, ol) {
+            --list-gap: var(--list-gap-2);
+        }
+
+        :is(ul, ol) :is(ul, ol) :is(ul, ol) {
+            --list-gap: var(--list-gap-3);
+        }
+
+        li + li,
+        li > :is(ul, ol) {
+            margin-block-start: var(--list-gap);
+        }
+    }
+
+    /* Icon positioning. */
+    .slidev-icon {
+        color: var(--color-lightblue);
+        margin-left: -3px;
+        vertical-align: middle;
+        font-size: 0.75rem;
+    }
+
+    /* Remove link decoration from anchors containing direct code children. */
+    a:has(> code),
+    a:has(> code):hover,
+    a:has(> code):focus {
+        border-bottom: none;
+        text-decoration: none;
+    }
+}
+
+/* Configurable content appearance defaults. */
+@layer components {
+    /* Default shadow on code wrappers. */
+    .slidev-layout .slidev-code-wrapper {
+        @apply shadow-2;
+        border-radius: var(--slidev-code-radius);
+    }
+}

@@ -1,0 +1,28 @@
+/* Debugging outlines classes. */
+.debug-oy > * {
+    outline: 0.5px dashed var(--color-darkyellow);
+}
+
+.debug-oo > * {
+    outline: 0.5px dashed var(--color-darkorange);
+}
+
+.debug-br {
+    border: 1px solid red;
+}
+
+.debug-bb {
+    border: 1px solid blue;
+}
+
+.debug-bg {
+    border: 1px solid green;
+}
+
+.debug-bp {
+    border: 1px solid purple;
+}
+
+.debug-by {
+    border: 1px solid yellow;
+}
