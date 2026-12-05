@@ -24,7 +24,10 @@ export type RevealInput =
 export type RevealMap = Record<SlideMainArea, RevealClickValue>;
 
 // Allowed `Vue` class binding shapes.
-export type ClassValue = string | string[] | Record<string, boolean>;
+export type ClassValue =
+    | string
+    | (ClassValue | false | null | undefined)[]
+    | Record<string, boolean>;
 
 // Per-area `class` overrides for `SlideMain`.
 export type AreaClasses = Partial<Record<SlideMainArea, ClassValue>>;
