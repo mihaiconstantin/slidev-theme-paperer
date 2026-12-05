@@ -71,6 +71,11 @@
                 --slidev-code-margin: var(--flow-gap) 0 0;
             }
         }
+
+        /* Treat consecutive top-level lists as one continuous list. */
+        & > :where(ul, ol) + :where(ul, ol) {
+            margin-block-start: var(--list-gap);
+        }
     }
 
     /* Slightly step down font size on each nested list level. */
