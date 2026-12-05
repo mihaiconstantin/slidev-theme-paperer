@@ -78,6 +78,21 @@
         }
     }
 
+    /* Table typography and cell spacing. */
+    table {
+        font-size: var(--paperer-table-font-size, inherit);
+        line-height: var(--paperer-table-line-height, inherit);
+
+        :is(th, td) {
+            padding: var(--paperer-table-cell-padding);
+        }
+
+        /* Remove the bottom border from the final table row. */
+        > :is(thead, tbody, tfoot):last-child > tr:last-child {
+            border-bottom: none;
+        }
+    }
+
     /* Slightly step down font size on each nested list level. */
     :is(ul, ol) :is(ul, ol) {
         font-size: min(1em, max(var(--paperer-list-font-size-min), 0.9em));
@@ -167,5 +182,14 @@
     .slidev-layout .markdown-alert {
         @apply shadow-1;
         border-radius: var(--paperer-card-border-radius);
+    }
+
+    /* Default appearance of tables. */
+    .slidev-layout table {
+        @apply shadow-1;
+        border-radius: var(--paperer-card-border-radius);
+
+        border-collapse: separate;
+        border-spacing: 0;
     }
 }

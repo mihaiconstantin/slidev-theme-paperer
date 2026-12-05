@@ -84,4 +84,9 @@
     /* Source link decoration. */
     --paperer-source-link-border-bottom: none;
     --paperer-source-link-text-decoration: none;
+
+    /* Table appearance. */
+    --paperer-table-font-size: 0.85em;
+    --paperer-table-line-height: initial;
+    --paperer-table-cell-padding: 0.4em 0.75em;
 }
