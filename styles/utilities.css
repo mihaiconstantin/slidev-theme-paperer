@@ -178,4 +178,25 @@
         font-size: 0.75rem;
         color: var(--color-lightblue);
     }
+
+    /* External link decoration. */
+    a.link-external,
+    a.link-external:hover,
+    a.link-external:focus {
+        border-bottom: none;
+        text-decoration: none;
+    }
+
+    /* Append an external link icon. */
+    a.link-external::after {
+        @apply i-lucide-external-link;
+        content: "";
+        display: inline-block;
+        color: var(--color-lightblue);
+        margin-inline-start: 0.15em;
+        vertical-align: -0.05em;
+        font-size: 0.65rem;
+        width: 1em;
+        height: 1em;
+    }
 }
