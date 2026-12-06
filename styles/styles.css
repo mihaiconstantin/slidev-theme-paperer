@@ -31,7 +31,7 @@
 }
 
 /* Backdrop effects when a popover inside the overlay is visible. */
-.slidev-layout:has(> .slide-overlay .slide-popover[data-effect="blur"]:not(.slidev-vclick-hidden)) > :not(.slide-overlay) {
+.slidev-layout:has(> .slide-overlay .slide-popover:is([data-effect="blur"], [data-effect="blur-darken"]):not(.slidev-vclick-hidden)) > :not(.slide-overlay) {
     filter: blur(4px);
 }
 
@@ -42,4 +42,8 @@
 .slidev-layout:has(> .slide-overlay .slide-popover[data-effect="blur-dim"]:not(.slidev-vclick-hidden)) > :not(.slide-overlay) {
     filter: blur(4px);
     opacity: 0.35;
+}
+
+.slidev-layout > .slide-overlay .slide-popover[data-effect="blur-darken"]:not(.slidev-vclick-hidden) {
+    background-color: rgb(0 0 0 / 40%);
 }
