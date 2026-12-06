@@ -154,6 +154,7 @@
     a:has(> code):focus {
         border-bottom: none;
         text-decoration: none;
+        color: var(--color-darkred);
     }
 
     /* Markdown alert typography and geometry. */
