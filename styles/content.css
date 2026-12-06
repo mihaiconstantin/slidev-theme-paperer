@@ -154,7 +154,6 @@
     a:has(> code):focus {
         border-bottom: none;
         text-decoration: none;
-        color: var(--color-darkred);
     }
 
     /* Markdown alert typography and geometry. */
@@ -174,6 +173,12 @@
     .markdown-alert-tip {
         --color-tip: var(--color-darkgreen);
     }
+}
+
+/* Configurable color for links containing inline code. */
+body :where(.slidev-layout) a:where(:has(> code)) {
+    color: var(--paperer-inline-code-link-color);
+    --slidev-theme-primary: var(--paperer-inline-code-link-color);
 }
 
 /* Configurable content appearance defaults. */

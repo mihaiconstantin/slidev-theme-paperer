@@ -85,6 +85,9 @@
     --paperer-source-link-border-bottom: none;
     --paperer-source-link-text-decoration: none;
 
+    /* Inline code link color. */
+    --paperer-inline-code-link-color: var(--color-darkred);
+
     /* Table appearance. */
     --paperer-table-font-size: 0.85em;
     --paperer-table-line-height: initial;
