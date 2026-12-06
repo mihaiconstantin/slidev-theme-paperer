@@ -133,8 +133,13 @@
         }
     }
 
-    /* Icon positioning. */
+    /* Code icon prominence. */
     .slidev-icon {
+        color: var(--color-muted);
+    }
+
+    /* Icon positioning. */
+    .slidev-icon:not(:where(.slidev-code-wrapper *)) {
         color: var(--color-lightblue);
         margin-inline-start: -2px;
         vertical-align: -0.05em;
