@@ -56,6 +56,10 @@
         .header {
             @apply bg-header text-white dark:text-ink rounded-r-full shadow-1;
 
+            /* Contextual inline code appearance. */
+            --slidev-code-background: color-mix(in srgb, currentColor 10%, transparent);
+            --paperer-inline-code-link-color: currentColor;
+
             display: grid;
             grid-template-columns: var(--paperer-slide-inset-inline) minmax(0, 1fr);
             grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
