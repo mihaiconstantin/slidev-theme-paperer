@@ -101,6 +101,11 @@
 
 /* Content formatting modifiers. */
 .slidev-layout {
+    /* Remove shadows from content with independent shadow defaults. */
+    .card-content-shadow-none :where(table, .slidev-code-wrapper, .markdown-alert) {
+        box-shadow: none;
+    }
+
     /* Indent top-level lists to second-level depth inside a card. */
     .card-list-indent :is(ul, ol):not(li :is(ul, ol)) {
         padding-inline-start: 2.5em;
