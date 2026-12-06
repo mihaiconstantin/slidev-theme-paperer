@@ -22,7 +22,9 @@ export default {
     shortcuts: {
         "bg-main": "bg-canvas",
         "text-main": "text-ink",
-        "card-plain": "shadow-none bg-transparent p-0"
+        "card-plain": "shadow-none bg-transparent p-0",
+        "card-fit": "self-center",
+        "card-fit-auto-width": "self-center justify-self-center w-fit max-w-full"
     },
 
     // Define the theme configuration.
