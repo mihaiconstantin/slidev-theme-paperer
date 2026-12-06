@@ -30,6 +30,19 @@
     pointer-events: none;
 }
 
+/* Shared popover container defaults. */
+@layer components {
+    /* Centering wrapper (i.e., inherits `pointer-events` from `.slide-overlay`). */
+    .slide-popover {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        display: grid;
+        place-items: center;
+        padding-inline: var(--paperer-slide-inset-inline);
+    }
+}
+
 /* Backdrop effects when a popover inside the overlay is visible. */
 .slidev-layout:has(> .slide-overlay .slide-popover:is([data-effect="blur"], [data-effect="blur-darken"]):not(.slidev-vclick-hidden)) > :not(.slide-overlay) {
     filter: blur(4px);

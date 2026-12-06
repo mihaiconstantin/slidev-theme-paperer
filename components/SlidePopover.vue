@@ -41,16 +41,6 @@
 <style scoped>
     /* Component defaults (i.e., layered to allow overriding). */
     @layer components {
-        /* Centering wrapper (i.e., inherits `pointer-events` from `.slide-overlay`). */
-        .slide-popover {
-            position: absolute;
-            inset: 0;
-            z-index: 10;
-            display: grid;
-            place-items: center;
-            padding-inline: var(--paperer-slide-inset-inline);
-        }
-
         /* Default card styling (i.e., layered to prioritize `cardClass` classes). */
         .popover-card {
             @apply shadow-4 bg-canvas dark:bg-surface;
