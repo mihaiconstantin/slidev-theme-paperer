@@ -10,8 +10,19 @@
         padding: 0;
         overflow: hidden;
 
+        /* Extend the card layout through switched content containers. */
+        & > .card-flush-switch,
+        & > .card-flush-switch > :not(.slidev-vclick-display-none) {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+            min-width: 0;
+        }
+
         /* Code blocks. */
-        & > .slidev-code-wrapper {
+        & > .slidev-code-wrapper,
+        & > .card-flush-switch > * > .slidev-code-wrapper {
             flex: 1;
             min-height: 0;
             display: flex;
