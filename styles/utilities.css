@@ -136,6 +136,13 @@
         display: none;
     }
 
+    /* Preserve the final top-level list item's children after its reveal. */
+    .card-list-collapse-prior.card-list-keep-last {
+        li.slidev-vclick-prior:last-child:not(li li, .slidev-vclick-hidden) > :is(ul, ol) {
+            display: block;
+        }
+    }
+
     /* Collapse hidden click targets. */
     .collapse-hidden.slidev-vclick-hidden {
         display: none;
