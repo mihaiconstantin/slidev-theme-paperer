@@ -32,15 +32,19 @@
 
 
 <template>
-    <header class="header" :class="{ 'no-subtitle': !slideSubtitle }">
+    <header class="header" :class="{ 'no-subtitle': !($slots.subtitle || slideSubtitle) }">
         <!-- Stripes art. -->
         <Stripes class="stripes stroke-surface dark:stroke-lightblue" />
 
         <!-- Slide title. -->
-        <div class="title">{{ props.slideTitle }}</div>
+        <div class="title">
+            <slot name="title">{{ props.slideTitle }}</slot>
+        </div>
 
         <!-- Slide subtitle. -->
-        <div v-if="slideSubtitle" class="subtitle">{{ slideSubtitle }}</div>
+        <div v-if="$slots.subtitle || slideSubtitle" class="subtitle">
+            <slot name="subtitle">{{ slideSubtitle }}</slot>
+        </div>
     </header>
 </template>
 

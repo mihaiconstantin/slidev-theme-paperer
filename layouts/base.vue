@@ -36,8 +36,8 @@
     // Filter slots forwarded to `SlideMain`.
     const mainSlots = computed(() =>
         Object.keys(slots).filter(
-            // Exclude the `background`, `overlay`, and `default` slots.
-            (name) => !["background", "overlay", "default"].includes(name)
+            // Exclude the header, `background`, `overlay`, and `default` slots.
+            (name) => !["title", "subtitle", "background", "overlay", "default"].includes(name)
         )
     );
 </script>
@@ -54,7 +54,15 @@
         <SlideHeader
             :slide-title="props.slideTitle"
             :slide-subtitle="props.slideSubtitle"
-        />
+        >
+            <template v-if="$slots.title" #title>
+                <slot name="title" />
+            </template>
+
+            <template v-if="$slots.subtitle" #subtitle>
+                <slot name="subtitle" />
+            </template>
+        </SlideHeader>
 
         <!-- Main content. -->
         <SlideMain
