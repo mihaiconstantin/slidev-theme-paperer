@@ -8,7 +8,7 @@
         // Backdrop effect applied to underlying slide content.
         effect: {
             type: String,
-            default: "blur-dim"
+            default: "blur-darken"
         },
 
         // Optional explicit popover width (e.g., "60%", "36rem").
