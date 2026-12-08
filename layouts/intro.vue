@@ -1,6 +1,6 @@
 <script setup lang="ts">
     // Imports.
-    import { handleBackground } from "@slidev/client";
+    import { handleBackground, resolveAssetUrl } from "@slidev/client";
     import { computed } from "vue";
     import Pulse from "../components/art/Pulse.vue";
 
@@ -58,7 +58,7 @@
         <footer class="self-center">
             <Pulse :duration="5" :scale="1.05">
                 <img
-                    :src="props.logo"
+                    :src="props.logo ? resolveAssetUrl(props.logo) : undefined"
                     :alt="props.logoAlt"
                     draggable="false"
                     class="logo-color-animation w-33 select-none"
