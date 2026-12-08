@@ -1,7 +1,7 @@
 <script setup lang="ts">
     // Imports.
     import { computed } from "vue";
-    import { useSlideContext } from "@slidev/client";
+    import { useSlideContext, resolveAssetUrl } from "@slidev/client";
 
     // Define props.
     const props = defineProps({
@@ -45,8 +45,8 @@
             throw new Error('Missing required themeConfig: "footer-logo".');
         }
 
-        // Otherwise, return it.
-        return logo;
+        // Otherwise, return the resolved asset `URL`.
+        return resolveAssetUrl(logo);
     });
 
     // Resolve the footer logo alt text.
